@@ -15,6 +15,10 @@ Install the libraries needed for compiling (g++, make, etc...) and other require
 
 h2. Obtaining the source code:
 
+There are two ways to obtain Graphite's source code. If you intend only to use Graphite, then the Tarball method is simplest. If you intend to collaborate in the development of Graphite, then you should use the Git method.
+
+h3. Tarball method
+
 Grab a tarball of the master branch from git hub, extract it and enter the directory.
 
 |{background:#ddd}. # wget http://github.com/graphite/Graphite/tarball/master -O graphite.tar.gz|
@@ -22,6 +26,15 @@ Grab a tarball of the master branch from git hub, extract it and enter the direc
 |{background:#ddd}. #  cd graphite-Graphite-*|
 
 The documentation [[DirectoryStructure]] may be useful for understanding the layout of the files and directories in Graphite.
+
+h3. Git method
+
+Graphite uses git for source control. If you are unfamiliar with git, this site (github) provides a good introduction. The first step is to install git. Next, clone the repository:
+
+|{background:#ddd}. # git clone git://github.com/graphite/Graphite.git <source directory>|
+|{background:#ddd}. # cd <source directory>|
+
+And you are ready to go!
 
 h2. Building the simulator:
 
