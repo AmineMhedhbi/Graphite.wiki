@@ -8,18 +8,44 @@ h2. Installing the dependencies:
 
 Download PIN from http://www.pintool.org/downloads.html , choosing the one that matches your compiler and architecture.
 
+Install the libraries needed to compile:
+
+|{background:#ddd}. # sudo apt-get install build-essential|
+
 Install the boost libraries using apt-get:
 
-|{background:#ddd}. #sudo apt-get install libboost-dev libboost-filesystem-dev|
+|{background:#ddd}. # sudo apt-get install libboost-dev libboost-filesystem-dev libboost-system-dev|
+
+Install the libraries needed to compile:
+
+|{background:#ddd}. # sudo apt-get install build-essential|
 
 h2. Obtaining the source code:
 
-Grab a tarball of the master branch from git hub and extract it.
+Grab a tarball of the master branch from git hub, extract it and enter the directory.
 
-|{background:#ddd}. #wget http://github.com/graphite/Graphite/tarball/master -O graphite.tar.gz|
+|{background:#ddd}. # wget http://github.com/graphite/Graphite/tarball/master -O graphite.tar.gz|
 
-  * [[BuildingGraphite]]
-  * [[RunningApps]]
-  * [[AddingApps]]
-  * [[ConfiguringGraphite]]
-  * [[DirectoryStructure]]
+|{background:#ddd}. # tar -zxvf graphite.tar.gz|
+
+|{background:#ddd}. #  cd graphite-Graphite-*|
+
+The documentation [[DirectoryStructure]] may be useful for understanding the layout of the files and directories in Graphite.
+
+h2. Building the simulator:
+
+Now that we have all of the dependencies and the source code we are almost ready to build Graphite. First, however we must configure a few details in the build system to configure paths of installed dependencies.
+
+Edit the file ''common/Makefile.common'' to update the BOOST_VERSION and BOOST_SUFFIX variables to match what is installed on your system.
+
+Edit the file ''pin/Makefile'' to update the PIN_HOME directory to point to where the PIN code was extracted previously.
+
+Now simply run "make" in the graphite directory to build the simulator.
+
+|{background:#ddd}. #  make|
+
+h2. Running applications:
+
+h2. Adding a new application: 
+
+h2. Configuring Graphite:
