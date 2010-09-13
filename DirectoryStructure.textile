@@ -1,0 +1,106 @@
+This document covers the layout of Graphite's directory structure and important files within each directory.
+
+h1. /
+  * [[directory_structure#/common]]: This contains all of the simulator 'back-end' functionality.
+  * [[directory_structure#/demo]]: This contains mostly obsolete independent test applications or 'demos'.
+  * [[directory_structure#/docs]]: This contains sparse documentation of some simulator features.         
+  * [[directory_structure#/os-services-25032-gcc.4.0.0-linux-ia32_intel64]]: A threading library from Pin that probably should be moved to a separate directory -- we don't edit this directly.
+  * [[directory_structure#/output_files]]: The default location for generated files to appear.                                                                                                 
+  * [[directory_structure#/pin]]: Code for the Pin front-end of the simulator. Process initialization, memory redirection, instruction rewriting, and all back-end entry-points are contained here.
+  * [[directory_structure#/qemu]]: An obselete QEMU-based front-end for the simulator. Extremely out of date.                                                                                      
+  * [[directory_structure#/results]]: Default location for output files from the batch job script. See [[directory_structure#tools]].                                                              
+  * [[directory_structure#/tests]]: Tests and benchmarks for the simulator.                                                                                                                        
+  * [[directory_structure#/tools]]: Helper tools for the simulator. Includes scripts to parse logs, to run batches of tests, as well as some obsolete code.                                        
+
+h1. /common
+
+  * [[directory_structure#/common/config]]: An independent parser library used to implement the Config class, confusingly also named config::Config.
+  * [[directory_structure#/common/core]]: Contains code for the management of a single executing core or tile in the simulator. It contains a lot of back-end code for memory management and cache coherence protocols. Also contains the core-side (client-side) aspects of syscall modeling. In some sense, the Core class itself is simply a container for sub-classes that are responsible for different aspects of the system. Perhaps the Core class should be called Tile. Somehow, this directory ended up containing mostly memory-management files.                                                                           
+  * [[directory_structure#/common/misc]]: Contains miscellaneous code for a lot of different tasks; this is something of a dumping ground.                                                                                                                                                                          
+  * [[directory_structure#/common/network]]: Contains code for networks contained at each tile in the simulator.                                                                                                                                                                                                    
+  * [[directory_structure#/common/performance_model]]: Contains code for the performance modeling of different components of the system. There are separate models for the core (execution engine on each tile), the memory controller, dram directory, etc.. These each need to modeled separate because events are handled independently.                                                                                                                                                                                                                                                                                             
+  * [[directory_structure#/common/system]]: Contains code for management of system-wide state. In particular, this section implements the MCP and LCPs. It also contains the SimThread, which is the system thread that runs on each tile in the simulation and manages the network and memory controller.          
+  * [[directory_structure#/common/transport]]: Contains the physical transport layer, the lowest-level messaging primitive. It contains several implementations, only one of which (''socktransport.{cc,h}'') is currently viable.                                                                                  
+  * [[directory_structure#/common/user]]: Contains user-level interface to the simulator back-end. By 'user', here we mean application writers, not the simulator front-end.                                                                                                                                        
+
+h4. /common/core
+
+As mentioned previously, this contains the Core class which is mostly a container class and a lot of shared memory/cache coherence code.
+
+  * ''core.{cc,h}'': Implementation of the Core class. This class is a container of a core performance model, network, and dram directory (i.e., memory controller). Maybe it should have been named 'Tile'. It also contains a lot of other implementation-specific code specific to a tile that doesn't clearly belong to any of the sub-components.                                                                                                                                                                                                                                                                                  
+  * ''syscall_model.{cc,h}'': The client side of the syscall model, responsible for maintaining a single OS state across a distributed simulation.                                                                                                                                                                  
+  * ''*.{cc,h}'': The other source files in ''/common/core'' implement shared memory in one way or another.                                                                                                                                                                                                         
+  * ''/common/core/cache'': Implements the cache local to this tile. There is a base model and several implementations of this model.                                                                                                                                                                               
+  * ''/common/core/directory_schemes'': Different directory schemes for a cache coherence protocol.                                                                                                                                                                                                                 
+  * ''/common/core/old_cache'': Obsolete code.                                                                                                                                                                                                                                                                      
+  * ''/common/core/pr_l1_pr_l2_dram_directory'': An implementation of a private l1, private l2 cache coherence protocol based on the directory schemes provided in ''/common/core/directory_schemes''.                                                                                                              
+
+h4. /common/misc
+
+This section covers a few of the important files/concepts that are contained in this directory.
+
+  * ''config.{cc,h}'': Contains code for the configuration of the simulator, mostly the Config class which reads in configuration options from a '*.cfg' file at start-up. This class is instantiated as a singleton and used throughout the simulator for parameters to different modules.
+  * ''cond.{cc,h}'', ''lock.{cc,h}'', ''thread.{cc,h}'', ''semaphore.{cc,h}'': These files abstract different synchronization primitives.
+  * ''thread.{cc,h}'', ''tls.{cc,h}'': These abstract threading and thread local storage. This is necessary to distinguish between using the Pin version of these primitives and their native pthread versions. This is a little confusing, but there is an implementation of the Thread class that uses pthreads (PthreadThread) contained in this directory in the file ''pthread_thread.cc''. There is another implementation based on Pin (PinThread) contained in the [[directory_structure#/pin]] directory in the file ''pin_thread.cc''. At //link time//, the implementation that will be used is chosen by overriding Thread::create() if the Pin library is linked with. This is a pattern we use to choose between Pin or non-Pin versions throughout the system.
+  * Other miscellaneous files, some no longer used.
+
+h4. /common/network
+
+  * ''network.{cc,h}'': Implementation of the Network class, which is responsible for dealing with applications and the transport layer. The NetworkModel class is responsible for modeling network behavior and routing packets.
+  * ''network_model.{cc,h}'': The abstract NetworkModel class.
+  * ''network_model_*.{cc,h}'': Different network models.
+
+h4. /common/system
+
+  * ''mcp.{cc,h}'': The MCP class. This is responsible for managing state that must be kept consistent across the entire simulation, such as thread-to-core mapping, operating system state, etc..
+  * ''lcp.{cc,h}'': The LCP class. This is responsible for managing state on each process. This is largely done by acting as the 'representative' of the process to the rest of the simulation, so the MCP can make requests of the process directly.
+  * ''message_types.h'': Message types that can be sent to the MCP.
+  * ''core_manager.{cc,h}'': Responsible for managing the cores in each process. Also maintains thread local storage to query which core a thread is running on when trapping into the simulator.
+  * ''sim_thread.{cc,h}'': The thread that runs asynchronously tied to each simulation core (i.e., application thread) to manage the network and DRAM directory.
+  * ''sim_thread_manager.{cc,h}'': A container class for SimThreads, similar to the CoreManager.
+  * ''simulator.{cc,h}'': A very high-level container class for the simulation.
+  * ''thread_manager.{cc,h}'': A class responsible for managing the spawning and joining of threads across a distributed simulation. Because of the distributed nature of Graphite, several steps are involved in this process. This is exaggerated by details in how Pin allows the spawning of new threads, making this process very complicated. It probably merits a separate document page of its own, but the source code attempts to comment what is happening.
+  * ''syscall_server.{cc,h}'': The server-side of syscall modeling. This lives in the MCP.
+  * ''network_model_analytical_server.{cc,h}'': An unused bit of code to approximate global network utilization for an analytical network model. This was running into floating point problems which have probably since been fixed, but it is still currently unused.
+  * ''*sync_client.{cc,h}'': Implementation of Graphite-specific synchronization primitives for various lax synchronization schemes.
+  * Plus other miscellaneous code.
+
+h1. /docs
+
+This directory was supposed to contain documentation, but never really got off the ground.
+
+  * ''design'': Contains an initial design document explaining how thread distribution should work.
+  * ''memos'': Meeting minutes from some //very// early simulator meetings.
+  * ''STYLE_GUIDELINES'': A severely out-of-date description of style guidelines. This should be ignored. Just follow the style in each file.
+  * ''tools'': A useful document describing how to use ''/tools/run_tests.py'', along with some examples.
+
+h1. /pin
+
+  * ''clock_skew_minimization.{cc,h}'': Contains insertion points for various lax synchronization schemes (i.e., 'clock-skew minimization').
+  * ''handle_syscalls.{cc,h}'': The Pin side of handling system calls.
+  * ''instruction_modeling.{cc,h}'': The Pin side of trapping instructions to do core performance modeling.
+  * ''pin_config.{cc,h}'': A Pin-specific Config class, very similar to [[directory_structure#/common/misc]]''/config.cc''.
+  * ''pin_sim.cc'': A huge file containing the Pin entry point and various major simulator callbacks.
+  * ''pin_{thread,tls}.{cc,h}'': Pin implementations of abstractions provided in [[directory_structure#/common/misc]].
+  * ''progress_trace.{cc,h}'': A helper tool to provide graphs of progress through the simulator, as seen in the paper.
+  * ''README'': Completely useless.
+  * ''redirect_memory.{cc,h}'': Implements memory redirection using Pin to trap memory accesses and rewrite instructions. In some case, emulation of instructions in the simulator is necessary. This file is responsible for getting the application information (read? write? address?) and feeding it into the simulator back-end.
+  * ''routine_replace.{cc,h}'': Replaces routines that provide entry points for the application into the back-end. Also contains a few simulator functions that are trapped in the application for implementation-specific reasons. These will hopefully be removed when the Pin API expands to allow the simulator to create application threads.
+  * ''thread_start.{cc,h}'': Actions that must be taken when a thread is spawned in the simulation.
+
+h1. /tests
+
+  * [[directory_structure#/tests/apps]]: Contains test applications. These are bigger than unit tests, but not full-fledged benchmarks.
+  * [[directory_structure#/tests/benchmarks]]: Contains bigger benchmarks, namely SPLASH.
+  * [[directory_structure#/tests/unit]]: Smaller unit tests.
+
+h1. /tools
+
+  * ''carbon_simd.py, carbon_sim_kill_all.py, carbon_sim_spawner.py'': Obsolete spawning scripts. We now just use ssh.
+  * ''generate_plot_data.py'': Parses simulator output and generates tables.
+  * ''gen_logs.sh'': A script to parse log output and serialize it into a single file with events occurring in time-order.
+  * ''launch.py'': Obsolete spawning script?
+  * ''run_tests.py'': The easiest way to run a batch of tests. See [[directory_structure#/docs]]''/tools''.
+  * ''schedule.py'', ''tests.py'': A more complicated scheduler script to run jobs across multiple machines. Probably best just to use ''run_tests.py''. ''tests.py'' contains an example of how to use ''schedule.py''.
+  * /tools/scripts: Other scripts. Currently contains scripts to use with progress traces ([[directory_structure#/pin]]) that parse output and generate graphs.
+  * ''tests_infrastructure.py'': Common code for ''generate_plot_data.py'' and ''run_tests.py''.
