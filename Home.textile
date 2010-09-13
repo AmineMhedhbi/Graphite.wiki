@@ -1,9 +1,10 @@
 Welcome to the Graphite wiki!
 
-Documentation:
+h1. Documentation Pages
 
-Getting Started:
-
-Obtaining the Graphite Source Code:
-
-[[DirectoryStructure]]
+  * [[ObtainingSourceCode]]
+  * [[BuildingGraphite]]
+  * [[RunningApps]]
+  * [[AddingApps]]
+  * [[ConfiguringGraphite]]
+  * [[DirectoryStructure]]
