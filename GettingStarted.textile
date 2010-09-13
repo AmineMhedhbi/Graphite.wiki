@@ -1,0 +1,50 @@
+This page explains how obtain and build graphite along with running an application.
+
+h2. Installing the dependencies:
+
+Download PIN from the pintool website  ("PIN|Downloads":http://www.pintool.org/downloads.html) , choosing the one that matches your compiler and architecture.
+
+Install the libraries needed for compiling (g++, make, etc...) and other required libraries:
+
+|{background:#ddd}. # sudo apt-get install build-essential|
+|{background:#ddd}. # sudo apt-get install libboost-dev libboost-filesystem-dev libboost-system-dev|
+
+h2. Obtaining the source code:
+
+Grab a tarball of the master branch from git hub, extract it and enter the directory.
+
+|{background:#ddd}. # wget http://github.com/graphite/Graphite/tarball/master -O graphite.tar.gz|
+|{background:#ddd}. # tar -zxvf graphite.tar.gz|
+|{background:#ddd}. #  cd graphite-Graphite-*|
+
+The documentation [[DirectoryStructure]] may be useful for understanding the layout of the files and directories in Graphite.
+
+h2. Building the simulator:
+
+Now that we have all of the dependencies and the source code we are almost ready to build Graphite. First, however we must configure a few details in the build system to configure paths of installed dependencies.
+
+Edit the file ''common/Makefile.common'' to update the BOOST_VERSION and BOOST_SUFFIX variables to match what is installed on your system.
+
+Edit the file ''pin/Makefile'' to update the PIN_HOME directory to point to where the PIN code was extracted previously.
+
+Now simply run "make" in the graphite directory to build the simulator.
+
+|{background:#ddd}. #  make|
+
+h2. Running applications:
+
+Running each application is done through make. Look at the file ''tests/apps/Makefile'' for a list of targets, however one simple example would be the ping_pong test which sends messages between two cores. Run this test by typing the following command:
+
+|{background:#ddd}. #  make ping_pong_app_test|
+
+To run a distributed version of this app, type the following command.
+
+|{background:#ddd}. #  make ping_pong_app_test_dist|
+
+The other applications have a similar organization.
+
+h2. Adding a new application: 
+
+h2. Configuring Graphite:
+
+One important aspect of graphite is configuring the different models used for simulation. To do this edit the "carbon_sim.cfg" file (which is loaded by default) or instruct the simulator to use a separate config file using the "-c" command line argument.
