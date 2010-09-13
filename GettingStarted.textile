@@ -22,6 +22,8 @@ h2. Obtaining the source code:
 
 There are two ways to obtain Graphite's source code. If you intend only to use Graphite, then the Tarball method is simplest. If you intend to collaborate in the development of Graphite, then you should use the Git method. The documentation [[DirectoryStructure]] may be useful for understanding the layout of the files and directories in Graphite.
 
+The Graphite source code is released under the standard MIT license.  Please see the LICENSE file in the top level of the source tree for details.
+
 h3. Tarball method
 
 Grab a tarball of the master branch from git hub, extract it and enter the directory.
