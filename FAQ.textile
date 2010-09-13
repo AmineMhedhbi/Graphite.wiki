@@ -1,3 +1,7 @@
+h3. Graphite won't build on my system! What do I do?
+
+See [[Getting Started]]. Are you running Debian Lenny (Ubuntu or other Debian flavors don't count)? Have you installed all of the dependencies (PIN, boost, etc.)? If so, shoot us an email!
+
 h3. How can I configure the simulator?
 
 Configuration is contained in the file "carbon_sim.cfg" in the root directory. There are lot of options, and it can be overwhelming. Some of the options are obvious (cache size), while others may not be obvious at all or have obscure implications. Unfortunately, the best way to find this out currently is to search the source to see where the option is used:
