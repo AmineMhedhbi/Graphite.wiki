@@ -1,5 +1,3 @@
-h1. Frequently Asked Questions
-
 h3. Graphite won't build on my system! What do I do?
 
 See [[GettingStarted]]. Are you running Debian Lenny? (Ubuntu or other Debian flavors don't count.) Have you installed all of the dependencies (PIN, boost, etc.)? If so, shoot us an email!
