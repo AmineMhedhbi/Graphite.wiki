@@ -1,5 +1,9 @@
 This page explains how obtain and build graphite along with running an application.
 
+h2. System requirements
+
+Graphite runs on Debian Etch (deprecated) and Lenny. Debian Lenny is currently the only version under development.
+
 h2. Installing the dependencies:
 
 Download PIN from the pintool website  ("PIN|Downloads":http://www.pintool.org/downloads.html) , choosing the one that matches your compiler and architecture.
