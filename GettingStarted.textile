@@ -6,7 +6,7 @@ Graphite runs on Debian Etch (deprecated) and Lenny. Debian Lenny is currently t
 
 h2. Installing the dependencies:
 
-Download PIN from the pintool website  ("PIN|Downloads":http://www.pintool.org/downloads.html). This document was tested with version ("27887"|http://www.pintool.org/cgi-bin/license.cgi?file=pin-2.6-27887-gcc.4.0.0-ia32_intel64-linux.tar.gz), the latest to support gcc-4.0. Untar Pin into a convenient directory.
+Download PIN from the pintool website  ("PIN|Downloads":http://www.pintool.org/downloads.html). This document was tested with version ("27887":http://www.pintool.org/cgi-bin/license.cgi?file=pin-2.6-27887-gcc.4.0.0-ia32_intel64-linux.tar.gz), the latest to support gcc-4.0. Untar Pin into a convenient directory.
 
 Install the libraries needed for compiling (g++, make, etc...) and other required libraries:
 
