@@ -31,8 +31,8 @@ h3. Git method
 
 Graphite uses git for source control. If you are unfamiliar with git, this site (github) provides a good introduction. The first step is to install git. Next, clone the repository:
 
-|{background:#ddd}. # git clone git://github.com/graphite/Graphite.git <source directory>|
-|{background:#ddd}. # cd <source directory>|
+|{background:#ddd}. # git clone git://github.com/graphite/Graphite.git [source directory]|
+|{background:#ddd}. # cd [source directory]|
 
 And you are ready to go!
 
