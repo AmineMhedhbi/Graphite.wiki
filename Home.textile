@@ -1,5 +1,5 @@
 Welcome to the Graphite wiki!
 
 h3. Documentaiton Pages
-  * [[Getting Started]]
+  * [[GettingStarted]]
   * [[DirectoryStructure]]
