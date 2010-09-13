@@ -6,4 +6,4 @@ Getting Started:
 
 Obtaining the Graphite Source Code:
 
-[[Directory Structure]]
+[[DirectoryStructure]]
