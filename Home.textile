@@ -2,6 +2,7 @@ Welcome to the Graphite github page. Documentation for using the Graphite Simula
 
 Please send any questions or comments to: graphite-simulator [at] googlegroups [dot] com . 
 
-h3. Documentaiton Pages
+h3. Documentation Pages
   * [[GettingStarted]]
   * [[DirectoryStructure]]
+  * [[FAQ]]
