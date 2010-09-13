@@ -1,6 +1,6 @@
 Welcome to the Graphite github page. Documentation for using the Graphite Simulator is provided below. To learn more about the research (papers / team) see the Carbon Research Group's "Graphite":https://groups.csail.mit.edu/carbon/graphite page.
 
-Please send any questions or comments to: graphite-simulator@groups.google.com or gkurian@mit.edu
+Please send any questions or comments to: graphite-simulator@groups.google.com or gkurian@mit.edu .
 
 h3. Documentaiton Pages
   * [[GettingStarted]]
