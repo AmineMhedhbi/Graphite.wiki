@@ -6,16 +6,21 @@ Graphite runs on Debian Etch (deprecated) and Lenny. Debian Lenny is currently t
 
 h2. Installing the dependencies:
 
-Download PIN from the pintool website  ("PIN|Downloads":http://www.pintool.org/downloads.html) , choosing the one that matches your compiler and architecture.
+Download PIN from the pintool website  ("PIN|Downloads":http://www.pintool.org/downloads.html). This document was tested with version ("27887"|http://www.pintool.org/cgi-bin/license.cgi?file=pin-2.6-27887-gcc.4.0.0-ia32_intel64-linux.tar.gz), the latest to support gcc-4.0. Untar Pin into a convenient directory.
 
 Install the libraries needed for compiling (g++, make, etc...) and other required libraries:
 
-|{background:#ddd}. # sudo apt-get install build-essential|
-|{background:#ddd}. # sudo apt-get install libboost-dev libboost-filesystem-dev libboost-system-dev|
+|{background:#ddd}$ sudo apt-get update|
+|{background:#ddd}.$ sudo apt-get install build-essential|
+|{background:#ddd}.$ sudo apt-get install libboost1.35-dev libboost-filesystem1.35-dev libboost-system1.35-dev|
+
+If you are developing on Graphite, then you will probably want to use version control. Graphite uses git:
+
+|{background:#ddd}.$ sudo apt-get install git-core|
 
 h2. Obtaining the source code:
 
-There are two ways to obtain Graphite's source code. If you intend only to use Graphite, then the Tarball method is simplest. If you intend to collaborate in the development of Graphite, then you should use the Git method.
+There are two ways to obtain Graphite's source code. If you intend only to use Graphite, then the Tarball method is simplest. If you intend to collaborate in the development of Graphite, then you should use the Git method. The documentation [[DirectoryStructure]] may be useful for understanding the layout of the files and directories in Graphite.
 
 h3. Tarball method
 
@@ -24,8 +29,6 @@ Grab a tarball of the master branch from git hub, extract it and enter the direc
 |{background:#ddd}. # wget http://github.com/graphite/Graphite/tarball/master -O graphite.tar.gz|
 |{background:#ddd}. # tar -zxvf graphite.tar.gz|
 |{background:#ddd}. #  cd graphite-Graphite-*|
-
-The documentation [[DirectoryStructure]] may be useful for understanding the layout of the files and directories in Graphite.
 
 h3. Git method
 
@@ -40,9 +43,7 @@ h2. Building the simulator:
 
 Now that we have all of the dependencies and the source code we are almost ready to build Graphite. First, however we must configure a few details in the build system to configure paths of installed dependencies.
 
-Edit the file ''common/Makefile.common'' to update the BOOST_VERSION and BOOST_SUFFIX variables to match what is installed on your system.
-
-Edit the file ''pin/Makefile'' to update the PIN_HOME directory to point to where the PIN code was extracted previously.
+Edit the file "Makefile.config" to set PIN_HOME to point to the directory where you untarred Pin.
 
 Now simply run "make" in the graphite directory to build the simulator.
 
@@ -61,6 +62,8 @@ To run a distributed version of this app, type the following command.
 The other applications have a similar organization.
 
 h2. Adding a new application: 
+
+Forthcoming...
 
 h2. Configuring Graphite:
 
