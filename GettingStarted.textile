@@ -28,7 +28,7 @@ h3. Tarball method
 
 Grab a tarball of the master branch from git hub, extract it and enter the directory.
 
-|{background:#ddd}. $ wget http://github.com/graphite/Graphite/tarball/master -O graphite.tar.gz|
+|{background:#ddd}. $ wget http://github.com/mit-carbon/Graphite/tarball/master -O graphite.tar.gz|
 |{background:#ddd}. $ tar -zxvf graphite.tar.gz|
 |{background:#ddd}. $  cd graphite-Graphite-*|
 
