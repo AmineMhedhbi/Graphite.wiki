@@ -10,7 +10,7 @@ Download PIN from the pintool website  ("PIN|Downloads":http://www.pintool.org/d
 
 Install the libraries needed for compiling (g++, make, etc...) and other required libraries:
 
-|{background:#ddd}$ sudo apt-get update|
+|{background:#ddd}.$ sudo apt-get update|
 |{background:#ddd}.$ sudo apt-get install build-essential|
 |{background:#ddd}.$ sudo apt-get install libboost1.35-dev libboost-filesystem1.35-dev libboost-system1.35-dev|
 
