@@ -6,7 +6,7 @@ This page details how to obtain and build the Graphite simulator.
 
 h2. Installing the dependencies:
 
-Download PIN from http://www.pintool.org/downloads.html , choosing the one that matches your compiler and architecture.
+Download PIN from "PIN|Downloads":http://www.pintool.org/downloads.html , choosing the one that matches your compiler and architecture.
 
 Install the libraries needed to compile:
 
