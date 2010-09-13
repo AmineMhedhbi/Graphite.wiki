@@ -8,6 +8,10 @@ Configuration is contained in the file "carbon_sim.cfg" in the root directory. T
 
 |{background:#ddd}.$ git grep [option-name]|
 
+h3. How do I view the simulation outputs (e.g, cache miss rate, network latencies, instruction count, etc)?
+
+Graphite writes all simulation outputs to a directory which can configured using the parameter "general/output_dir" in the file "carbon_sim.cfg" (by default, this directory is "./output_files"). Look at "sim.out" in this output directory to view the simulation outputs.
+
 h3. How can I build my application with Graphite?
 
 Graphite requires no source code modification, but it does require the application to be built in a specific way. Also note that new applications have the potential to expose hitherto unknown bugs in Graphite, such as unimplemented syscall emulation.
