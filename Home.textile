@@ -1,8 +1,23 @@
 Welcome to the Graphite wiki!
 
-h1. Documentation Pages
+h1. Documentation
 
-  * [[ObtainingSourceCode]]
+This page details how to obtain and build the Graphite simulator.
+
+h2. Installing the dependencies:
+
+Download PIN from http://www.pintool.org/downloads.html , choosing the one that matches your compiler and architecture.
+
+Install the boost libraries using apt-get:
+
+|{background:#ddd}. #sudo apt-get install libboost-dev libboost-filesystem-dev|
+
+h2. Obtaining the source code:
+
+Grab a tarball of the master branch from git hub and extract it.
+
+|{background:#ddd}. #wget http://github.com/graphite/Graphite/tarball/master -O graphite.tar.gz|
+
   * [[BuildingGraphite]]
   * [[RunningApps]]
   * [[AddingApps]]
