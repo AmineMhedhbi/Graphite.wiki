@@ -46,6 +46,18 @@ Now simply run "make" in the graphite directory to build the simulator.
 
 h2. Running applications:
 
+Running each application is done through make. Look at the file ''tests/apps/Makefile'' for a list of targets, however one simple example would be the ping_pong test which sends messages between two cores. Run this test by typing the following command:
+
+|{background:#ddd}. #  make ping_pong_app_test|
+
+To run a distributed version of this app, type the following command.
+
+|{background:#ddd}. #  make ping_pong_app_test_dist|
+
+The other applications have a similar organization.
+
 h2. Adding a new application: 
 
 h2. Configuring Graphite:
+
+One important aspect of graphite is configuring the different models used for simulation. To do this edit the "carbon_sim.cfg" file (which is loaded by default) or instruct the simulator to use a separate config file using the "-c" command line argument.
