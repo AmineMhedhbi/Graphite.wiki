@@ -1,1 +1,9 @@
 Welcome to the Graphite wiki!
+
+Documentation:
+
+Getting Started:
+
+Obtaining the Graphite Source Code:
+
+[[Directory Structure]]
