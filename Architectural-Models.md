@@ -1,4 +1,6 @@
-# Network Models
+# Architectural Models
+
+## Network Models
 
 ### Base Class
 * `common/network/network_model.h`
