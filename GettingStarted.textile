@@ -89,6 +89,10 @@ CORES ?= 1
 include ../../Makefile.tests
 </code></pre>
 
+Now you can build your application like other integration applications:
+
+|{background:#ddd}. $  make && make my_app_app_test|
+
 h2. Configuring Graphite:
 
 One important aspect of graphite is configuring the different models used for simulation. To do this edit the "carbon_sim.cfg" file (which is loaded by default) or instruct the simulator to use a separate config file using the "-c" command line argument.
