@@ -78,6 +78,7 @@ Next add / edit the sources for your application to that directory. In this case
     int main(int argc, char **argv){
         printf("hi from my app.\n");
     }@
+@code@
 
 h2. Configuring Graphite:
 
