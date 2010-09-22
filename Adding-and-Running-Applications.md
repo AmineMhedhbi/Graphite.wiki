@@ -1,3 +1,4 @@
+
 h2. Running applications:
 
 Running each application is done through make. Look at the file ''tests/apps/Makefile'' for a list of targets, however one simple example would be the ping_pong test which sends messages between two cores. Run this test by typing the following command:
