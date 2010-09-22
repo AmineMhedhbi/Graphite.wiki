@@ -4,6 +4,6 @@ Please send any questions or comments to: graphite-sim [AT] googlegroups [DOT] c
 
 h3. Documentation Pages
   * [[GettingStarted]]
-  * [[AddingRunningApplications]]
+  * [[Adding and Running Applications]]
   * [[DirectoryStructure]]
   * [[FAQ]]
