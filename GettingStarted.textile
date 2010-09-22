@@ -93,6 +93,12 @@ Now you can build your application like other integration applications:
 
 |{background:#ddd}. $  make && make my_app_app_test|
 
+This should be the expected output:
+
+<pre><code>[[Graphite]] --> [ Core IDs' with memory controllers = (0 1 2 ) ]
+hi from my app.
+[spawn.py] Exited with return code: 0</code></pre>
+
 h2. Configuring Graphite:
 
 One important aspect of graphite is configuring the different models used for simulation. To do this edit the "carbon_sim.cfg" file (which is loaded by default) or instruct the simulator to use a separate config file using the "-c" command line argument.
