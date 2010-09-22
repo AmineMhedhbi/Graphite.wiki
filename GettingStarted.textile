@@ -83,8 +83,7 @@ Next add / edit the sources for your application to that directory. In this case
 Now add a makefile in the directory specifying the sources, target and number of cores:
 
 |{background:#ddd}. :: File: tests/apps/my_app/Makefile ::|
-<pre><code>
-TARGET = my_app
+<pre><code>TARGET = my_app
 SOURCES = my_app.c
 CORES ?= 1
 include ../../Makefile.tests
