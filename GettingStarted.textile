@@ -65,7 +65,7 @@ To run a distributed version of this app, type the following command.
 
 The other applications have a similar organization.
 
-h2. Adding a new application: 
+h2. Adding a new application to the build system: 
 
 To add a new application to be integrated into the build system, start by making a new directory in the "test/apps" directory with the target applications name:
 
@@ -97,11 +97,19 @@ This should be the expected output:
 
 <pre><code>[[Graphite]] --> [ Core IDs' with memory controllers = (0 1 2 ) ]
 hi from my app.
-[spawn.py] Exited with return code: 0</code></pre>
+[spawn.py] Exited with return code: 0</code></p,re>
 
 The result of each of the models will be placed in the following file:
 
 |{background:#ddd}. output_files/sim.out|
+
+h2. Linking and running an application outside of the build system:
+
+...
+
+h2. Distributing a simulation:
+
+...
 
 h2. Configuring Graphite:
 
