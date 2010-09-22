@@ -99,6 +99,10 @@ This should be the expected output:
 hi from my app.
 [spawn.py] Exited with return code: 0</code></pre>
 
+The result of each of the models will be placed in the following file:
+
+|{background:#ddd}. output_files/sim.out|
+
 h2. Configuring Graphite:
 
 One important aspect of graphite is configuring the different models used for simulation. To do this edit the "carbon_sim.cfg" file (which is loaded by default) or instruct the simulator to use a separate config file using the "-c" command line argument.
