@@ -113,7 +113,7 @@ To run an application outside of the build system you need to first setup the CA
 
 Next you need to run the application under pin using graphite as the pin tool as follows.
 
-|{background:#ddd}.<pre> $ $(PIN_HOME)/intel64/bin/pinbin -mt -t $(GRAPHITE_HOME)/lib/pin_sim -c $(GRAPHITE_HOME)/carbon_sim.cfg -- [PATH/TO/YOUR/APPLICATION]</pre>|
+|{background:#ddd}.<pre>    $ $(PIN_HOME)/intel64/bin/pinbin -mt -t $(GRAPHITE_HOME)/lib/pin_sim -c $(GRAPHITE_HOME)/carbon_sim.cfg -- [PATH/TO/YOUR/APPLICATION]</pre>|
 
 This tells the simulator to use the configuration file found at $(GRAPHITE_HOME)/carbon_sim.cfg and to run the application located at [PATH/TO/YOUR/APPLICATOIN]. 
 
