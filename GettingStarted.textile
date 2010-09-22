@@ -97,7 +97,7 @@ This should be the expected output:
 
 <pre><code>[[Graphite]] --> [ Core IDs' with memory controllers = (0 1 2 ) ]
 hi from my app.
-[spawn.py] Exited with return code: 0</code></p,re>
+[spawn.py] Exited with return code: 0</code></pre>
 
 The result of each of the models will be placed in the following file:
 
