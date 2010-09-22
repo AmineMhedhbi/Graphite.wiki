@@ -75,11 +75,10 @@ Next add / edit the sources for your application to that directory. In this case
 
 |{background:#ddd}. :: File: tests/apps/my_app/my_app.c ::|
 
-@code@
-@    #include <stdio.h>@
-@    int main(int argc, char **argv){@
-@        printf("hi from my app.\n");@
-@    }@
+@#include <stdio.h>@
+@int main(int argc, char **argv){@
+@    printf("hi from my app.\n");@
+@}@
 
 
 h2. Configuring Graphite:
