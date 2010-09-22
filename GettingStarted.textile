@@ -127,7 +127,7 @@ This tells the simulator to use the configuration file found at $(GRAPHITE_HOME)
 
 h2. Running an application from the PARSEC benchmark suite:
 
-Use the configuration file located here to build the applications:
+Use the configuration file located here to build the applications: "graphite.bldconf":http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf
 
 Then in $(GRAPHITE_HOME) run "make [app]_parsec" to run the app under the simulator with the parameters specified in "test/Makefile.parsec".
 
