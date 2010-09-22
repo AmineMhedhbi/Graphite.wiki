@@ -262,7 +262,7 @@ h2. Running an application from the PARSEC benchmark suite:
 
 Use the configuration file located here to build the applications: "graphite.bldconf":http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf
 
-Place that file in your parsec home directory.
+Place that file in your ${PARSEC_HOME}/config directory. Edit that file to set the GRAPHITE_HOME variable to the root of your Graphite source tree.
 
 |{background:#ddd}. wget http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf -O ${PARSEC_HOME}/config/graphite.bldconf|
 
