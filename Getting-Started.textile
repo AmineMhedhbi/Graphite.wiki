@@ -56,15 +56,16 @@ Now simply run "make" in the graphite directory to build the simulator.
 h2. Configuring Graphite:
 
 One important aspect of graphite is configuring the different models used for simulation. To do this edit the "carbon_sim.cfg" file (which is loaded by default) or instruct the simulator to use a separate config file using the "-c" command line argument.
- <code>$ ${PIN_HOME}/intel64/bin/pinbin -mt -t ${GRAPHITE_HOME}/lib/pin_sim -c ${GRAPHITE_HOME}/carbon_sim.cfg -- [PATH/TO/YOUR/APPLICATION]</code>|
-
 
 Then in ${GRAPHITE_HOME} run "make [app]_parsec" to run the app under the simulator with the parameters specified in "test/Makefile.parsec".
+
+Also note that applications run from the build system use several parameters to control simulation. In particular, you can set the "CORES" variable in the build system to control the number of cores or the "PROCS" variable to control the number of processes. Once the environment is setup to distribute simulations you can simply set the PROC variable as follows to distribute it:
+
+|{background:#ddd}. $  make ping_pong_app_test CORES=16 PROCS=2|
+
+This will run the ping_pong test with 16 cores and distribute the simulation across two machines.
 
 h2. Distributing a simulation:
 
 ... To be added soon...
 
-h2. Configuring Graphite:
-
-One important aspect of graphite is configuring the different models used for simulation. To do this edit the "carbon_sim.cfg" file (which is loaded by default) or instruct the simulator to use a separate config file using the "-c" command line argument.
