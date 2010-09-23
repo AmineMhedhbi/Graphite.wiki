@@ -86,6 +86,12 @@ Next build the tools with the gcc toolchain and the applications with the graphi
 
 Then in ${GRAPHITE_HOME} run "make [app]_parsec" to run the app under the simulator with the parameters specified in "test/Makefile.parsec".
 
+h2. Regression Suite:
+
+Graphite has a regression suite to ensure that code changes don't have adverse effects on existing applications. This can be beneficial if you are implementing a new model and want to make sure that it doesn't introduce any bugs. To run the regression suite simply type:
+
+|{background:#ddd}. make regress_quick|
+
 h2. Distributing a simulation:
 
 ... To be added soon...
