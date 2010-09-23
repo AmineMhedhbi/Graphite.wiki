@@ -57,8 +57,6 @@ h2. Configuring Graphite:
 
 One important aspect of graphite is configuring the different models used for simulation. To do this edit the "carbon_sim.cfg" file (which is loaded by default) or instruct the simulator to use a separate config file using the "-c" command line argument.
 
-Then in ${GRAPHITE_HOME} run "make [app]_parsec" to run the app under the simulator with the parameters specified in "test/Makefile.parsec".
-
 Also note that applications run from the build system use several parameters to control simulation. In particular, you can set the "CORES" variable in the build system to control the number of cores or the "PROCS" variable to control the number of processes. Once the environment is setup to distribute simulations you can simply set the PROC variable as follows to distribute it:
 
 |{background:#ddd}. $  make ping_pong_app_test CORES=16 PROCS=2|
