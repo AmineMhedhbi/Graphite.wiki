@@ -53,61 +53,6 @@ Now simply run "make" in the graphite directory to build the simulator.
 
 |{background:#ddd}. $  make|
 
-h2. System requirements
-
-Graphite runs on Debian Etch (deprecated) and Lenny. Debian Lenny is currently the only version under development. _These are the only operating systems supported._ If you run a different operating system and would like to try out Graphite, we have found the "Debian Lenny business card":http://www.debian.org/CD/netinst/ release easy to install on a VM and get running. (In fact, that is how this document was tested.)
-
-h2. Installing the dependencies:
-
-Download PIN from the pintool website "PIN|Downloads":http://www.pintool.org/downloads.html. This document was tested with version "27887":http://www.pintool.org/cgi-bin/license.cgi?file=pin-2.6-27887-gcc.4.0.0-ia32_intel64-linux.tar.gz, the latest to support gcc-4.0. Untar Pin into a convenient directory.
-
-Install the libraries needed for compiling (g++, make, etc...) and other required libraries:
-
-|{background:#ddd}.$ sudo apt-get update|
-|{background:#ddd}.$ sudo apt-get install build-essential|
-|{background:#ddd}.$ sudo apt-get install libboost1.35-dev libboost-filesystem1.35-dev libboost-system1.35-dev|
-
-If you are developing on Graphite, then you will probably want to use version control. Graphite uses git:
-
-|{background:#ddd}.$ sudo apt-get install git-core|
-
-h2. Obtaining the source code:
-
-The Graphite source code is released under the standard MIT license.  Please see the LICENSE file in the top level of the source tree for details.
-
-There are two ways to obtain Graphite's source code. If you intend only to use Graphite, then the Tarball method is simplest. If you intend to collaborate in the development of Graphite, then you should use the Git method. The documentation [[DirectoryStructure]] may be useful for understanding the layout of the files and directories in Graphite.
-
-h3. Tarball method
-
-Grab a tarball of the master branch from git hub, extract it and enter the directory.
-
-|{background:#ddd}. $ wget http://github.com/mit-carbon/Graphite/tarball/master -O graphite.tar.gz|
-|{background:#ddd}. $ tar -zxvf graphite.tar.gz|
-|{background:#ddd}. $  cd graphite-Graphite-*|
-
-h3. Git method
-
-Graphite uses git for source control. If you are unfamiliar with git, this site (github) provides a good introduction. The first step is to install git. Next, clone the repository:
-
-|{background:#ddd}. $ git clone git://github.com/mit-carbon/Graphite.git [source directory]|
-|{background:#ddd}. $ cd [source directory]|
-
-And you are ready to go!
-
-h2. Building the simulator:
-
-Now that we have all of the dependencies and the source code we are almost ready to build Graphite. First, however we must configure a few details in the build system to configure paths of installed dependencies.
-
-Make the following changes to the file "Makefile.config":
-(1) Set PIN_HOME to point to the directory where you untarred Pin.
-(2) Set TARGET_ARCH to ia32 if you are running on a 32-bit system and to x86_64 if you are running on a 64-bit system.
-
-Now simply run "make" in the graphite directory to build the simulator.
-
-|{background:#ddd}. $  make|
-
-
-
 h2. Configuring Graphite:
 
 One important aspect of graphite is configuring the different models used for simulation. To do this edit the "carbon_sim.cfg" file (which is loaded by default) or instruct the simulator to use a separate config file using the "-c" command line argument.
