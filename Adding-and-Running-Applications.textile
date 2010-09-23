@@ -19,7 +19,7 @@ To add a new application to be integrated into the build system, start by making
 Next add / edit the sources for your application to that directory. In this case we will use a hello_world type app for simplicity.
 
 |{background:#ddd}. :: File: tests/apps/my_app/my_app.c ::|
-<pre><code>    #include <stdio.h>
+<pre><code>    #include &lt;stdio.h&gt;
     int main(int argc, char **argv){
         printf("hi from my app.\n");
     }
