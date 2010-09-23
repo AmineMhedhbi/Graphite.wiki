@@ -67,3 +67,5 @@ h2. Distributing a simulation:
 
 ... To be added soon...
 
+
+You may want to checkout [[Adding and Running Applications]].
