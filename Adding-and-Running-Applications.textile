@@ -75,7 +75,7 @@ First start by building the tools using the gcc configuration file and populate 
 
 |{background:#ddd}. cd ${PARSEC_HOME}|
 |{background:#ddd}. ./bin/parsecmgmt -a build -p tools|
-|{background:#ddd}.$ ./bin/bldconfadd -n graphite -c gcc -f|
+|{background:#ddd}. ./bin/bldconfadd -n graphite -c gcc -f|
 
 Next, use the configuration file located here to build the applications: "graphite.bldconf":http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf
 
