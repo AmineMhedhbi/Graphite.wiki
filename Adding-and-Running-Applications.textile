@@ -71,16 +71,20 @@ This tells the simulator to use the configuration file found at ${GRAPHITE_HOME}
 
 h2. Running an application from the PARSEC benchmark suite:
 
-Use the configuration file located here to build the applications: "graphite.bldconf":http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf
+First start by building the tools using the gcc configuration file and populate the benchmark directories with a copy of the gcc build configuration:
+
+|{background:#ddd}. cd ${PARSEC_HOME}|
+|{background:#ddd}. ./bin/parsecmgmt -a build -p tools|
+|{background:#ddd}.$ ./bin/bldconfadd -n graphite -c gcc -f|
+
+Next, use the configuration file located here to build the applications: "graphite.bldconf":http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf
 
 Place that file in your ${PARSEC_HOME}/config directory. Edit that file to set the GRAPHITE_HOME variable to the root of your Graphite source tree.
 
 |{background:#ddd}. wget http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf -O ${PARSEC_HOME}/config/graphite.bldconf|
 
-Next build the tools with the gcc toolchain and the applications with the graphite toolchain:
+Next build the applications with the graphite toolchain:
 
-|{background:#ddd}. cd ${PARSEC_HOME}|
-|{background:#ddd}. ./bin/parsecmgmt -a build -p tools|
 |{background:#ddd}. ./bin/parsecmgmt -a build -p apps -c graphite|
 
 Then in ${GRAPHITE_HOME} run "make [app]_parsec" to run the app under the simulator with the parameters specified in "test/Makefile.parsec".
