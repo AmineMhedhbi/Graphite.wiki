@@ -6,4 +6,5 @@ h3. Documentation Pages
   * [[Getting Started]]
   * [[Adding and Running Applications]]
   * [[DirectoryStructure]]
+  * [[Submitting Patches]]
   * [[FAQ]]
