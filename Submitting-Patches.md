@@ -4,7 +4,7 @@ The steps to generate a patch are straightforward.
 
 If your changes are a simple series of commits, then you can use git-format-patch to generate a patch list directly:
 
-* git format-patch <start commit>..<end commit>
+* git format-patch [start commit]..[end commit]
 
 However, if your changes are not well formatted as a series of commits (which is often the case), then you will need to generate a single commit to capture the relevant changes. First, make sure that you are up to date with the latest changes:
 
@@ -36,7 +36,7 @@ This will generate a file in the local directory that should be emailed to the g
 
 In order to unwind these changes, move back to your main branch (master by default):
 
-* git checkout <branch name>
+* git checkout [branch name]
 
 And you can delete the branch:
 
