@@ -24,6 +24,10 @@ If you want to approach the problem from the opposite direction, you modify your
 
 In particular, the application must be built statically and linked with our library (libcarbon_sim.a). Other libraries, such as the Pin threading library (libos-services.a) and boost may need to be added. You must also force definition of certain symbols in the output binary so that they are available to Graphite at runtime, specifically "CarbonStartSim" and "CarbonStopSim" by passing "-u CarbonStartSim -u CarbonStopSim" to the link line.
 
+h3. What are the extra cores "TS 0" and "MCP"?
+
+These are cores added to the simulation as artifacts of maintaining simulator correctness. The MCP (or *m*aster *c*ontrol *p*rocess) is responsible for maintaining global system state, such as system calls and synchronization primitives. TS 0 (and so on) are "thread spawner" cores that assist with spawning new threads within the application memory space. This is somewhat an artifact of the Pin APIs used in development of Graphite, and pending Pin features, it could be removed.
+
 h3. What license is Graphite distributed under?
 
 The Graphite source code is released under the standard MIT license.  Please see the LICENSE file in the top level of the source tree for details.
