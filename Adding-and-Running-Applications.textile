@@ -48,12 +48,12 @@ The result of each of the models will be placed in the following file:
 
 h2. Linking and running an application outside of the build system:
 
-h3. Linking an application to be run with the simulator:
-
 Set the environment variables <code>${GRAPHITE_HOME}</code> and <code>${PIN_HOME}</code> to point to the directories where Graphite and Pin are installed.
 
 |{background:#ddd}. $ export GRAPHITE_HOME=[PATH/TO/GRAPHITE]|
 |{background:#ddd}. $ export PIN_HOME=[PATH/TO/PIN]|
+
+h3. Linking an application to be run with the simulator:
 
 Due to the fact that the simulator needs to call several function from the application's binary we need to link the application with a Graphite library and tell the linker to include some symbols that aren't directly referenced in the application. To do this use the following linker flags:
 
