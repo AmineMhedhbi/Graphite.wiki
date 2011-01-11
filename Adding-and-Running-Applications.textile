@@ -101,5 +101,18 @@ Graphite has a regression suite to ensure that code changes don't have adverse e
 
 h2. Distributing a simulation:
 
-... To be added soon...
+To distribute a Graphite simulation across multiple machines, edit the <code>[general/num_processes]</code> and <code>[process_map]</code> sections of the configuration file <code>carbon_sim.cfg</code>.
+
+For example, to run a Graphite simulation on two machines <code>server1.csail.mit.edu</code> and <code>server2.csail.mit.edu</code>, make the following changes to <code>carbon_sim.cfg</code>.
+
+<pre><code>
+[general]
+num_processes = 2
+
+[process_map]
+process0 = "server1.csail.mit.edu"
+process1 = "server2.csail.mit.edu"
+</code></pre>
+
+The above technique can also be used to run a Graphite simulation on two processes belonging to the same machine. 
 
