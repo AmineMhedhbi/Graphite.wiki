@@ -99,7 +99,7 @@ Then return to the Graphite home directory.
 
 |{background:#ddd}. <code>$ cd ${GRAPHITE_HOME} </code>|
 
-Set the PARSEC_HOME variable in the file <code>tests/Makefile.parsec</code> to point to the source of the PARSEC source tree. Run <code>make [app]_parsec</code> to run the app under the simulator with the parameters specified in <code>test/Makefile.parsec</code>.
+Set the PARSEC_HOME variable in the file <code>tests/Makefile.parsec</code> to point to the source of the PARSEC source tree. Run <code>make [app]_parsec</code> to run the app under the simulator with the parameters specified in <code>tests/Makefile.parsec</code>.
 
 h2. Regression Suite:
 
