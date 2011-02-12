@@ -75,23 +75,31 @@ This tells the simulator to use the configuration file found at ${GRAPHITE_HOME}
 
 h2. Running an application from the PARSEC benchmark suite:
 
-First start by building the tools using the gcc configuration file and populate the benchmark directories with a copy of the gcc build configuration:
+Set the environment variable <code>${PARSEC_HOME}</code> to point to the root of the PARSEC source directory.
 
-|{background:#ddd}. cd ${PARSEC_HOME}|
-|{background:#ddd}. ./bin/parsecmgmt -a build -p tools|
-|{background:#ddd}. ./bin/bldconfadd -n graphite -c gcc -f|
+|{background:#ddd}. <code>$ cd ${PARSEC_HOME} </code>|
+
+Next, start building the tools in PARSEC using the gcc configuration file and populate the benchmark directories with a copy of the gcc build configuration:
+
+|{background:#ddd}. <code>$ ./bin/parsecmgmt -a build -p tools </code>|
+|{background:#ddd}. <code>$ ./bin/bldconfadd -n graphite -c gcc -f </code>|
 
 Next, use the configuration file located here to build the applications: "graphite.bldconf":http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf
 
-Place that file in your ${PARSEC_HOME}/config directory. Edit that file to set the GRAPHITE_HOME variable to the root of your Graphite source tree.
+Place that file in the ${PARSEC_HOME}/config directory. Edit that file to set the GRAPHITE_HOME variable to the root of your Graphite source tree.
 
 |{background:#ddd}. wget http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf -O ${PARSEC_HOME}/config/graphite.bldconf|
 
-Next build the applications with the graphite toolchain:
+Next build the PARSEC applications and kernels with the PARSEC toolchain:
 
-|{background:#ddd}. ./bin/parsecmgmt -a build -p apps -c graphite|
+|{background:#ddd}. <code>$ ./bin/parsecmgmt -a build -p apps -c graphite </code>|
+|{background:#ddd}. <code>$ ./bin/parsecmgmt -a build -p kernels -c graphite </code>|
 
-Then in ${GRAPHITE_HOME} run "make [app]_parsec" to run the app under the simulator with the parameters specified in "test/Makefile.parsec".
+Then return to the Graphite home directory.
+
+|{background:#ddd}. <code>$ cd ${GRAPHITE_HOME} </code>|
+
+Set the PARSEC_HOME variable in the file <code>tests/Makefile.parsec</code> to point to the source of the PARSEC source tree. Run <code>make [app]_parsec</code> to run the app under the simulator with the parameters specified in <code>test/Makefile.parsec</code>.
 
 h2. Regression Suite:
 
