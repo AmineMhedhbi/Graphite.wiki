@@ -2,11 +2,11 @@ h2. Running applications:
 
 Running each application is done through make. Look at the file ''tests/apps/Makefile'' for a list of targets, however one simple example would be the ping_pong test which sends messages between two cores. Run this test by typing the following command:
 
-|{background:#ddd}. $  make ping_pong_app_test|
+|{background:#ddd}. <code>$ make ping_pong_app_test </code>|
 
 To run a distributed version of this app, type the following command.
 
-|{background:#ddd}. $  make ping_pong_app_test_dist|
+|{background:#ddd}. <code>$ make ping_pong_app_test_dist </code>|
 
 The other applications have a similar organization.
 
@@ -14,11 +14,11 @@ h2. Adding a new application to the build system:
 
 To add a new application to be integrated into the build system, start by making a new directory in the "test/apps" directory with the target applications name:
 
-|{background:#ddd}. $  mkdir tests/apps/my_app|
+|{background:#ddd}. <code>$ mkdir tests/apps/my_app </code>|
 
 Next add / edit the sources for your application to that directory. In this case we will use a hello_world type app for simplicity.
 
-|{background:#ddd}. :: File: tests/apps/my_app/my_app.c ::|
+|{background:#ddd}. <code>:: File: tests/apps/my_app/my_app.c ::</code>|
 <pre><code>    #include <stdio.h>
     int main(int argc, char **argv){
         printf("hi from my app.\n");
@@ -35,7 +35,7 @@ include ../../Makefile.tests
 
 Now you can build your application like other integration applications:
 
-|{background:#ddd}. $  make && make my_app_app_test|
+|{background:#ddd}. <code>$ make && make my_app_app_test </code>|
 
 This should be the expected output:
 
@@ -44,14 +44,14 @@ This should be the expected output:
 
 The result of each of the models will be placed in the following file:
 
-|{background:#ddd}. output_files/sim.out|
+|{background:#ddd}. <code>output_files/sim.out </code>|
 
 h2. Linking and running an application outside of the build system:
 
 Set the environment variables <code>${GRAPHITE_HOME}</code> and <code>${PIN_HOME}</code> to point to the directories where Graphite and Pin are installed.
 
-|{background:#ddd}. $ export GRAPHITE_HOME=[PATH/TO/GRAPHITE]|
-|{background:#ddd}. $ export PIN_HOME=[PATH/TO/PIN]|
+|{background:#ddd}. <code>$ export GRAPHITE_HOME=[PATH/TO/GRAPHITE] </code>|
+|{background:#ddd}. <code>$ export PIN_HOME=[PATH/TO/PIN] </code>|
 
 h3. Linking an application to be run with the simulator:
 
@@ -65,7 +65,7 @@ h3. Running an application outside of the build system:
 
 To run an application outside of the build system you need to first setup the CARBON_PROCESS_INDEX to 0 for a single simulation. This environment variable is set to different values for each process by our spawning script when running distributed simulations.
 
-|{background:#ddd}. $ export CARBON_PROCESS_INDEX=0|
+|{background:#ddd}. <code>$ export CARBON_PROCESS_INDEX=0 </code>|
 
 Next you need to run the application under pin using graphite as the pin tool as follows.
 
@@ -90,7 +90,7 @@ Place that file in the ${PARSEC_HOME}/config directory. Edit that file to set th
 
 |{background:#ddd}. <code>$ wget http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf -O ${PARSEC_HOME}/config/graphite.bldconf </code>|
 
-Next build the PARSEC applications and kernels with the PARSEC toolchain:
+Next build the PARSEC applications and kernels using the <code>graphite.bldconf</code> configuration file:
 
 |{background:#ddd}. <code>$ ./bin/parsecmgmt -a build -p apps -c graphite </code>|
 |{background:#ddd}. <code>$ ./bin/parsecmgmt -a build -p kernels -c graphite </code>|
@@ -99,7 +99,8 @@ Then return to the Graphite home directory.
 
 |{background:#ddd}. <code>$ cd ${GRAPHITE_HOME} </code>|
 
-Set the PARSEC_HOME variable in the file <code>tests/Makefile.parsec</code> to point to the source of the PARSEC source tree. Run <code>make [app]_parsec</code> to run the app under the simulator with the parameters specified in <code>tests/Makefile.parsec</code>.
+Set the PARSEC_HOME variable in the file <code>tests/Makefile.parsec</code> to point to the source of the PARSEC source tree.
+Run <code>make [app]_parsec</code> to simulate the <code>[app]</code> with Graphite using the parameters specified in <code>tests/Makefile.parsec</code>.
 
 h2. Regression Suite:
 
