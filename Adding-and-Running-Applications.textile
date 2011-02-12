@@ -58,7 +58,7 @@ h3. Linking an application to be run with the simulator:
 Due to the fact that the simulator needs to call several function from the application's binary we need to link the application with a Graphite library and tell the linker to include some symbols that aren't directly referenced in the application. To do this use the following linker flags:
 
 <code>
--u CarbonStartSim -u CarbonStopSim -L${GRAPHITE_HOME}/lib -los-services -L${GRAPHITE_HOME}/os-services-25032-gcc.4.0.0-linux-ia32_intel64/intel64 -L${GRAPHITE_HOME}/contrib/orion -pthread -lorion -lcarbon_sim -los-services -lboost_filesystem-mt -lboost_system-mt -pthread -lstdc++ -lm
+-static -u CarbonStartSim -u CarbonStopSim -L${GRAPHITE_HOME}/lib -L${GRAPHITE_HOME}/os-services-25032-gcc.4.0.0-linux-ia32_intel64/intel64 -L${GRAPHITE_HOME}/contrib/orion -pthread -lcarbon_sim -lorion -los-services -lboost_filesystem-mt -lboost_system-mt -pthread -lstdc++ -lm
 </code>
 
 h3. Running an application outside of the build system:
