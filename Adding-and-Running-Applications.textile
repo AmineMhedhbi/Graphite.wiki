@@ -88,7 +88,7 @@ Next, use the configuration file located here to build the applications: "graphi
 
 Place that file in the ${PARSEC_HOME}/config directory. Edit that file to set the GRAPHITE_HOME variable to the root of your Graphite source tree.
 
-|{background:#ddd}. wget http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf -O ${PARSEC_HOME}/config/graphite.bldconf|
+|{background:#ddd}. <code>$ wget http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf -O ${PARSEC_HOME}/config/graphite.bldconf </code>|
 
 Next build the PARSEC applications and kernels with the PARSEC toolchain:
 
@@ -105,7 +105,7 @@ h2. Regression Suite:
 
 Graphite has a regression suite to ensure that code changes don't have adverse effects on existing applications. This can be beneficial if you are implementing a new model and want to make sure that it doesn't introduce any bugs. To run the regression suite simply type:
 
-|{background:#ddd}. make regress_quick|
+|{background:#ddd}. <code>$ make regress_quick </code>|
 
 
 
