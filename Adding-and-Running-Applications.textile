@@ -75,7 +75,7 @@ This tells the simulator to use the configuration file found at ${GRAPHITE_HOME}
 
 h2. Running an application from the PARSEC benchmark suite:
 
-Set the environment variable <code>${PARSEC_HOME}</code> to point to the root of the PARSEC source directory.
+Set the environment variables <code>${PARSEC_HOME}</code> and <code>${GRAPHITE_HOME}</code> to point to the root of the PARSEC and Graphite source directories respectively.
 
 |{background:#ddd}. <code>$ cd ${PARSEC_HOME} </code>|
 
