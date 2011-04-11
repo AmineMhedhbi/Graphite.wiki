@@ -2,7 +2,7 @@ This page explains how obtain and build graphite along with running an applicati
 
 h2. System requirements
 
-Graphite runs on Debian Etch (deprecated) and Lenny. "Debian Lenny":http://www.debian.org/releases/lenny/debian-installer/ is currently the only version under development. _These are the only operating systems supported._ If you run a different operating system and would like to try out Graphite, we have found the Debian Lenny "businesscard CD image":http://www.debian.org/releases/lenny/debian-installer/ easy to install on a VM and get running. (In fact, that is how this document was tested.)
+Graphite runs on Debian 4 "Etch" (deprecated) and Debian 5 "Lenny". "Debian Lenny":http://www.debian.org/releases/lenny/debian-installer/ is currently the only version under development. _These are the only operating systems supported._ If you run a different operating system and would like to try out Graphite, we have found the Debian Lenny "businesscard CD image":http://www.debian.org/releases/lenny/debian-installer/ easy to install on a VM and get running. (In fact, that is how this document was tested.)
 
 h2. Installing the dependencies:
 
