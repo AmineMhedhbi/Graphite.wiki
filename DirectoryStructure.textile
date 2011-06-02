@@ -15,7 +15,7 @@ h1. /
 h1. /common
 
   * [[directory_structure#/common/config]]: An independent parser library used to implement the Config class, confusingly also named config::Config.
-  * [[directory_structure#/common/tile]]: Contains code for the management of a single executing tile in the simulator. It contains the back-end code for the computation core, memory management, cache coherence protocols. Also contains the core-side (client-side) aspects of syscall modeling. In some sense, the Tile class itself is simply a container for sub-classes that are responsible for different aspects of the system
+  * [[directory_structure#/common/tile]]: Contains code for the management of a single tile in the simulator. It contains the back-end code for the computation core, memory management, cache coherence protocols. Also contains the core-side (client-side) aspects of syscall modeling. In some sense, the Tile class itself is simply a container for sub-classes that are responsible for different aspects of the system
   * [[directory_structure#/common/tile/core]]: Contains code for the components associated to the core (the CPU) included in each tile.  Includes models for the branch predictor and datapath.
   * [[directory_structure#/common/tile/memory_subsystem]]: Contains the models for the memory hierarchy model, which includes memory management (memory controller, dram directory, cache) and cache coherence protocols.
   * [[directory_structure#/common/misc]]: Contains miscellaneous code for a lot of different tasks; this is something of a dumping ground.                                                     
@@ -39,7 +39,8 @@ h4. /common/tile/core
   * ''core_model.{cc,h}'': Implementation of CoreModel class.  This class is an abstract type for all core performance models located in /common/tile/core/performance_models/ which models the performance of the core datapath.
   * ''performance_models/'': Contains the implementation of core performance models.  These classes derive from the CoreModel class.
   * ''instruction.{cc,h}'': The rest of the files in the core directory deal with instruction modeling.
-                                                                                                                           h4. /common/tile/memory_subsystem   
+
+h4. /common/tile/memory_subsystem
 
   * ''/common/core/cache'': Implements the Cache class. There is a base model and several implementations of this model.                                                 
   * ''/common/core/directory_schemes'': Different directory schemes for a cache coherence protocol.   
