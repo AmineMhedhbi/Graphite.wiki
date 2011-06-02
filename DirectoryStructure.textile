@@ -15,25 +15,35 @@ h1. /
 h1. /common
 
   * [[directory_structure#/common/config]]: An independent parser library used to implement the Config class, confusingly also named config::Config.
-  * [[directory_structure#/common/core]]: Contains code for the management of a single executing core or tile in the simulator. It contains a lot of back-end code for memory management and cache coherence protocols. Also contains the core-side (client-side) aspects of syscall modeling. In some sense, the Core class itself is simply a container for sub-classes that are responsible for different aspects of the system. Perhaps the Core class should be called Tile. Somehow, this directory ended up containing mostly memory-management files.                                                                           
-  * [[directory_structure#/common/misc]]: Contains miscellaneous code for a lot of different tasks; this is something of a dumping ground.                                                                                                                                                                          
-  * [[directory_structure#/common/network]]: Contains code for networks contained at each tile in the simulator.                                                                                                                                                                                                    
-  * [[directory_structure#/common/performance_model]]: Contains code for the performance modeling of different components of the system. There are separate models for the core (execution engine on each tile), the memory controller, dram directory, etc.. These each need to modeled separate because events are handled independently.                                                                                                                                                                                                                                                                                             
+  * [[directory_structure#/common/tile]]: Contains code for the management of a single executing tile in the simulator. It contains the back-end code for the computation core, memory management, cache coherence protocols. Also contains the core-side (client-side) aspects of syscall modeling. In some sense, the Tile class itself is simply a container for sub-classes that are responsible for different aspects of the system
+  * [[directory_structure#/common/tile/core]]: Contains code for the components associated to the core (the CPU) included in each tile.  Includes models for the branch predictor and datapath.
+  * [[directory_structure#/common/tile/memory_subsystem]]: Contains the models for the memory hierarchy model, which includes memory management (memory controller, dram directory, cache) and cache coherence protocols.
+  * [[directory_structure#/common/misc]]: Contains miscellaneous code for a lot of different tasks; this is something of a dumping ground.                                                     
+  * [[directory_structure#/common/network]]: Contains code for networks contained at each tile in the simulator.                                                                                                                 
   * [[directory_structure#/common/system]]: Contains code for management of system-wide state. In particular, this section implements the MCP and LCPs. It also contains the SimThread, which is the system thread that runs on each tile in the simulation and manages the network and memory controller.          
   * [[directory_structure#/common/transport]]: Contains the physical transport layer, the lowest-level messaging primitive. It contains several implementations, only one of which (''socktransport.{cc,h}'') is currently viable.                                                                                  
-  * [[directory_structure#/common/user]]: Contains user-level interface to the simulator back-end. By 'user', here we mean application writers, not the simulator front-end.                                                                                                                                        
+  * [[directory_structure#/common/user]]: Contains user-level interface to the simulator back-end. By 'user', here we mean application writers, not the simulator front-end.                                                                                                                 
 
-h4. /common/core
+h4. /common/tile
 
-As mentioned previously, this contains the Core class which is mostly a container class and a lot of shared memory/cache coherence code.
+As mentioned previously, this contains the Tile class that acts as a container for the core and memory components.
 
-  * ''core.{cc,h}'': Implementation of the Core class. This class is a container of a core performance model, network, and dram directory (i.e., memory controller). Maybe it should have been named 'Tile'. It also contains a lot of other implementation-specific code specific to a tile that doesn't clearly belong to any of the sub-components.                                                                                                                                                                                                                                                                                  
-  * ''syscall_model.{cc,h}'': The client side of the syscall model, responsible for maintaining a single OS state across a distributed simulation.                                                                                                                                                                  
-  * ''*.{cc,h}'': The other source files in ''/common/core'' implement shared memory in one way or another.                                                                                                                                                                                                         
-  * ''/common/core/cache'': Implements the cache local to this tile. There is a base model and several implementations of this model.                                                                                                                                                                               
-  * ''/common/core/directory_schemes'': Different directory schemes for a cache coherence protocol.                                                                                                                                                                                                                 
-  * ''/common/core/old_cache'': Obsolete code.                                                                                                                                                                                                                                                                      
-  * ''/common/core/pr_l1_pr_l2_dram_directory'': An implementation of a private l1, private l2 cache coherence protocol based on the directory schemes provided in ''/common/core/directory_schemes''.                                                                                                              
+  * ''tile.{cc,h}'': Implementation of the Tile class. This class is a container of a core performance model, network, and dram directory (i.e., memory controller). It also contains a lot of other implementation-specific code specific to a tile that doesn't clearly belong to any of the sub-components. 
+  * ''syscall_model.{cc,h}'': The client side of the syscall model, responsible for maintaining a single OS state across a distributed simulation. 
+
+h4. /common/tile/core
+
+  * ''core.{cc,h}'': Implementation of the Core class.  This class is an abstract type for all core types and contains all components associated with the core of a tile, such as pointers to the network and the memory controller.  When testing new types of cores, extend from the Core class to inherit all the appropriate models.
+  * ''main_core.{cc,h}'': Derived from the Core class.  Implements a standard application CPU.
+  * ''branch_predictor.{cc,h}'': Implements the model for the branch predictor.
+  * ''core_model.{cc,h}'': Implementation of CoreModel class.  This class is an abstract type for all core performance models located in /common/tile/core/performance_models/ which models the performance of the core datapath.
+  * ''performance_models/'': Contains the implementation of core performance models.  These classes derive from the CoreModel class.
+  * ''instruction.{cc,h}'': The rest of the files in the core directory deal with instruction modeling.
+                                                                                                                           h4. /common/tile/memory_subsystem   
+
+  * ''/common/core/cache'': Implements the Cache class. There is a base model and several implementations of this model.                                                 
+  * ''/common/core/directory_schemes'': Different directory schemes for a cache coherence protocol.   
+  * ''/common/core/pr_l1_pr_l2_dram_directory_(mosi/msi)'': An implementation of a private l1, private l2 cache coherence protocol based on the directory schemes provided in ''/common/core/directory_schemes''.  There are MSI and MOSI protocol implementations.
 
 h4. /common/misc
 
