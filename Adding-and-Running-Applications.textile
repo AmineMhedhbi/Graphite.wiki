@@ -84,11 +84,11 @@ Next, start building the tools in PARSEC using the gcc configuration file and po
 |{background:#ddd}. <code>$ ./bin/parsecmgmt -a build -p tools </code>|
 |{background:#ddd}. <code>$ ./bin/bldconfadd -n graphite -c gcc -f </code>|
 
-Next, use the configuration file located here to build the applications: "graphite.bldconf":http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf
-
-Place that file in the ${PARSEC_HOME}/config directory. Edit that file to set the GRAPHITE_HOME variable to the root of your Graphite source tree.
+Next, use the configuration file located here to build the applications: "graphite.bldconf":http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf. Place that file in the ${PARSEC_HOME}/config directory. 
 
 |{background:#ddd}. <code>$ wget http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf -O ${PARSEC_HOME}/config/graphite.bldconf </code>|
+
+Edit <code>graphite.bldconf</code> to set the GRAPHITE_HOME variable to the root of your Graphite source tree.
 
 Next build the PARSEC applications and kernels using the <code>graphite.bldconf</code> configuration file:
 
