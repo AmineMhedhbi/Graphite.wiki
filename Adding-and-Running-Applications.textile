@@ -46,12 +46,20 @@ The result of each of the models will be placed in the following file:
 
 |{background:#ddd}. <code>output_files/sim.out </code>|
 
-h2. Linking and running an application outside of the build system:
+h2. Compiling, linking and running an application outside of the build system:
 
 Set the environment variables <code>${GRAPHITE_HOME}</code> and <code>${PIN_HOME}</code> to point to the directories where Graphite and Pin are installed.
 
 |{background:#ddd}. <code>$ export GRAPHITE_HOME=[PATH/TO/GRAPHITE] </code>|
 |{background:#ddd}. <code>$ export PIN_HOME=[PATH/TO/PIN] </code>|
+
+h3. Compiling an application to be run with the simulator:
+
+If the application does not use any Carbon API functions like CarbonSpawnThread(), CarbonMutexLock(), CarbonBarrierWait(), etc., you can skip this step and proceed to the <code>Linking an application</code> section. If it does use Carbon API functions, the application needs to be compiled by pointing to the relevant include files within the Graphite directory. To do this, add the following compiler flags:
+
+<code>
+-I${GRAPHITE_HOME}/common/misc -I${GRAPHITE_HOME}/common/user
+</code>
 
 h3. Linking an application to be run with the simulator:
 
