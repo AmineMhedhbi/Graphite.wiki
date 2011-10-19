@@ -30,7 +30,7 @@ Grab a tarball of the master branch from git hub, extract it and enter the direc
 
 |{background:#ddd}. $ wget http://github.com/mit-carbon/Graphite/tarball/master -O graphite.tar.gz|
 |{background:#ddd}. $ tar -zxvf graphite.tar.gz|
-|{background:#ddd}. $  cd graphite-Graphite-*|
+|{background:#ddd}. $  cd mit-carbon-Graphite-*|
 
 h3. Git method
 
