@@ -2,11 +2,11 @@ This page explains how obtain and build graphite along with running an applicati
 
 h2. System requirements
 
-Graphite runs on Debian 5 "Lenny" and Debian 4 "Etch" (deprecated). "Debian Lenny":http://www.debian.org/releases/lenny/debian-installer/ is currently the only version under development. _These are the only operating systems supported._ If you run a different operating system and would like to try out Graphite, we have found the Debian Lenny "businesscard CD image":http://www.debian.org/releases/lenny/debian-installer/ easy to install on a VM and get running. (In fact, that is how this document was tested.)
+Graphite runs on Debian 6 "Squeeze" and Debian 5 "Lenny". These are the only operating systems supported.The default is cuurently set to Lenny, to run on Squeeze edit "common/Makefile.common"._ If you run a different operating system and would like to try out Graphite, we have found the Debian Lenny "businesscard CD image":http://www.debian.org/releases/lenny/debian-installer/ easy to install on a VM and get running. (In fact, that is how this document was tested.)
 
 h2. Installing the dependencies:
 
-Download PIN from the pintool website "PIN|Downloads":http://www.pintool.org/downloads.html. Graphite currently only works with version "27887":http://www.pintool.org/cgi-bin/license.cgi?file=pin-2.6-27887-gcc.4.0.0-ia32_intel64-linux.tar.gz . Untar Pin into a convenient directory.
+Download PIN from the pintool website "PIN|Downloads":http://www.pintool.org/downloads.html. Graphite currently only works with version "45467". Untar Pin into a convenient directory.
 
 Install the libraries needed for compiling (g++, make, etc...) and other required libraries:
 
