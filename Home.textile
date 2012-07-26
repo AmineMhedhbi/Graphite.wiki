@@ -3,6 +3,7 @@ Welcome to the Graphite github page. Documentation for using the Graphite Simula
 Please send any questions or comments to: graphite-sim [AT] googlegroups [DOT] com . 
 
 h3. Documentation Pages
+    [[Pin 2.0.9 Release Notes]]
   * [[Getting Started]]
   * [[Adding and Running Applications]]
   * [[DirectoryStructure]]
