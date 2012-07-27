@@ -12,7 +12,12 @@ Install the libraries needed for compiling (g++, make, etc...) and other require
 
 |{background:#ddd}.$ sudo apt-get update|
 |{background:#ddd}.$ sudo apt-get install build-essential|
+
+Graphite has been tested with Boost version 1.35 on lenny and 1.42 on squeeze.
+On lenny:
 |{background:#ddd}.$ sudo apt-get install libboost1.35-dev libboost-filesystem1.35-dev libboost-system1.35-dev|
+On squeeze:
+|{background:#ddd}.$ sudo apt-get install libboost1.42-dev libboost-filesystem1.42-dev libboost-system1.42-dev|
 
 If you are developing on Graphite, then you will probably want to use version control. Graphite uses git:
 
