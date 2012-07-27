@@ -1,4 +1,4 @@
-This page explains how obtain and build graphite along with running an application.
+This page explains how to obtain and build graphite along with running an application.
 
 h2. System requirements
 
