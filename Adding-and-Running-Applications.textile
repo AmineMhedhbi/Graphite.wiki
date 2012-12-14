@@ -90,10 +90,18 @@ Set the environment variables <code>${PARSEC_HOME}</code> and <code>${GRAPHITE_H
 |{background:#ddd}. <code>$ cd ${PARSEC_HOME} </code>|
 
 Download the tarball that contains the scripts and patches to setup PARSEC for Graphite.
-Note: In the following commands X refers to either 2.1 or 3.0 depending on which PARSEC version you wish to use.
-<code>$ wget http://github.com/downloads/mit-carbon/Graphite/setup_parsec_X.tar.gz</code>
+
+For PARSEC 3.0, do
+<code>$ wget http://github.com/downloads/mit-carbon/Graphite/setup_parsec_3.0.tar.gz</code>
+
+For PARSEC 2.1, do
+<code>$ wget http://github.com/downloads/mit-carbon/Graphite/setup_parsec_2.1.tar.gz</code>
+
+_Note: In the following commands, substitute X refers for either 2.1 or 3.0 depending on which PARSEC version you wish to use._
+
 Next, extract the contents of the tarball.
 <code>$ tar -zxvf setup_parsec_X.tar.gz</code>
+
 Run the script that automatically sets up the build configuration files, untars the inputs and applies patches.
 <code>$ ./setup_parsec_X/run.sh</code>
 
