@@ -108,6 +108,6 @@ Each output directory contains the following:
 * *carbon_sim.cfg*: The configuration file used to run the simulation
 * *command*: The command used for the simulation
 * *sim.out*: The output of the simulation that contains various simulation statistics (such as cache miss rates, network latencies, completion time, etc.)
-* **.log*: The log files of the simulation. By default, only system-default.log is created. But, if logging is enabled using either [log/enabled] or [log/enabled_modules], other log files of the form *.log is present too.
+* **.log*: The log files of the simulation. By default, only system-default.log is created. But, if logging is enabled using either [log/enabled] or [log/enabled_modules], other log files of the form *.log are present too.
 
 You may want to checkout [[Adding and Running Applications]].
