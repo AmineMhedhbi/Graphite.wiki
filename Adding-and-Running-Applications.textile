@@ -2,11 +2,11 @@ h2. Running applications:
 
 Running each application is done through make. Look at the file ''tests/apps/Makefile'' for a list of targets, however one simple example would be the ping_pong test which sends messages between two cores. Run this test by typing the following command:
 
-|{background:#ddd}. <code>$ make ping_pong_app_test </code>|
+|{background:#ddd}. $ make ping_pong_app_test|
 
 To run a distributed version of this app, type the following command.
 
-|{background:#ddd}. <code>$ make ping_pong_app_test_dist </code>|
+|{background:#ddd}. $ make ping_pong_app_test_dist|
 
 The other applications have a similar organization.
 
@@ -14,37 +14,64 @@ h2. Adding a new application to the build system:
 
 To add a new application to be integrated into the build system, start by making a new directory in the "test/apps" directory with the target applications name:
 
-|{background:#ddd}. <code>$ mkdir tests/apps/my_app </code>|
+|{background:#ddd}. $ mkdir tests/apps/my_app|
 
 Next add / edit the sources for your application to that directory. In this case we will use a hello_world type app for simplicity.
 
-|{background:#ddd}. <code>:: File: tests/apps/my_app/my_app.c ::</code>|
-<pre><code>    #include <stdio.h>
-    int main(int argc, char **argv){
+|{background:#ddd}. :: File: tests/apps/my_app/my_app.c ::|
+<pre>
+    #include <stdio.h>
+    int main(int argc, char **argv) {
         printf("hi from my app.\n");
     }
-</code></pre>
+</pre>
 
 Now add a makefile in the directory specifying the sources, target and number of cores:
 
-|{background:#ddd}. <code>:: File: tests/apps/my_app/Makefile ::</code>|
-<pre><code>TARGET = my_app
+|{background:#ddd}. :: File: tests/apps/my_app/Makefile ::|
+<pre>
+TARGET = my_app
 SOURCES = my_app.c
 include ../../Makefile.tests
-</code></pre>
+</pre>
 
-Now you can build your application like other integration applications:
+Now you can build your application like other integrated applications:
 
-|{background:#ddd}. <code>$ make && make my_app_app_test </code>|
+|{background:#ddd}. $ make && make my_app_app_test|
 
 This should be the expected output:
 
-<pre><code>hi from my app.
-[spawn.py] Exited with return code: 0</code></pre>
+<pre>hi from my app.
+[spawn_master.py] Exited with return code: 0
+</pre>
 
-The result of each of the models will be placed in the following file:
+h2. Simulation Outputs
 
-|{background:#ddd}. <code>output_files/sim.out </code>|
+The outputs of each simulation are placed in an automatically generated directory within the <code>results/</code> directory. _(Note that this is a change from previous releases of Graphite)_.
+
+The outputs are placed in the <code>results/$(DATE)/</code> directory where <code>$(DATE)</code> is of the format <code>%Y-%m-%d_%H-%M-%S</code>. The symbolic link <code>results/latest/</code> also points to the results of the most recently started simulation. For example, running the benchmark <code>radix</code>,
+
+<pre>
+$ make radix_bench_test
+$ ls results/2012-12-14_15-36-51
+carbon_sim.cfg	command  sim.out  system-default.log
+$ ls results/latest
+carbon_sim.cfg	command  sim.out  system-default.log
+</pre>
+
+In addition, you can place the output of simulation in a specific directory within the results directory using the OUTPUT_DIR make variable. For example,
+
+<pre>
+$ make radix_bench_test OUTPUT_DIR=run1
+$ ls results/run1
+carbon_sim.cfg	command  sim.out  system-default.log
+</pre>
+
+Each output directory contains the following:
+* *carbon_sim.cfg*: The configuration file used to run the simulation
+* *command*: The command used for the simulation
+* *sim.out*: The output of the simulation that contains various simulation statistics (such as cache miss rates, network latencies, completion time, etc.)
+* **.log*: The log files of the simulation. By default, only system-default.log is created. But, if logging is enabled using either [log/enabled] or [log/enabled_modules], other log files of the form *.log are present too.
 
 h2. Compiling, linking and running an application outside of the build system:
 
