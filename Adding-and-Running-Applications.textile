@@ -96,11 +96,11 @@ h4. Step 2
 Download the tarball that contains the scripts and patches to setup PARSEC for Graphite.
 
 For PARSEC 3.0, run
-|{background:#ddd}. <code>$ cd ${PARSEC_HOME} </code>|
 
 |{background:#ddd}. <code>$ wget http://github.com/downloads/mit-carbon/Graphite/setup_parsec_3.0.tar.gz</code>|
 
 For PARSEC 2.1, run
+
 |{background:#ddd}. <code>$ wget http://github.com/downloads/mit-carbon/Graphite/setup_parsec_2.1.tar.gz</code>|
 
 h4. Step 3
@@ -108,9 +108,11 @@ h4. Step 3
 _Note: In the following commands, substitute X for either 2.1 or 3.0 depending on which PARSEC version you wish to use._
 
 Extract the contents of the tarball.
+
 |{background:#ddd}. <code>$ tar -zxvf setup_parsec_X.tar.gz</code>|
 
 Run the script that automatically sets up the build configuration files, untars the inputs and applies patches.
+
 |{background:#ddd}. <code>$ ./setup_parsec_X/run.sh</code>|
 
 The script while running, will print out its actions. If you already have PARSEC setup and wish to perform only part of the commands, please edit the script accordingly. The script has comments that will guide you through the process. 
@@ -124,7 +126,7 @@ Return to the Graphite home directory.
 
 Edit tests/Makefile.parsec to set PARSEC_HOME to point to the root of the PARSEC source directory and PARSEC_LOCAL to point to the directory in the Graphite installation where PARSEC is run from (Note: using the default value of PARSEC_LOCAL should suffice).  
 
-<code>make setup_parsec</code>
+|{background:#ddd}. <code>make setup_parsec</code>|
 
 The above make rule with create PARSEC shadow directories and symbolic links to your PARSEC installation. This enables multiple users in different graphite branches to run PARSEC apps with a single PARSEC install.
 
@@ -133,11 +135,12 @@ h4. Step 5
 Run <code>make [app]_parsec</code> to simulate <code>[app]</code> with Graphite using the parameters specified in <code>tests/Makefile.parsec</code>.
 
 For example, to run blackscholes,
-<code>$ make blackscholes_parsec</code>
+
+|{background:#ddd}. <code>$ make blackscholes_parsec</code>|
 
 h4 Benchmarks that work
 
-For PARSEC 3.0, blackscholes, swaptions, fluidanimate, canneal and streamcluster work in full & lite modes ,and freqmine works in lite mode only.
+For PARSEC 3.0, blackscholes, swaptions, fluidanimate, canneal and streamcluster work in full & lite modes, and freqmine works in lite mode only.
 For PARSEC 2.1, blackscholes, swaptions and fluidanimate work in full & lite modes, and canneal and freqmine work in lite mode only.
 
 h2. Regression Suite:
