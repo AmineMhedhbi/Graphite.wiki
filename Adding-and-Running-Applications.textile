@@ -119,7 +119,6 @@ Only the simmedium inputs are untar’ed. If you wish to use other input sizes f
 The above make rule with create PARSEC shadow directories and symbolic links to your PARSEC installation. This enables multiple users in different graphite branches to run PARSEC apps with a single PARSEC install.
 
 # Run <code>make [app]_parsec</code> to simulate <code>[app]</code> with Graphite using the parameters specified in <code>tests/Makefile.parsec</code>.
-
 For example, to run blackscholes
 <code>$ make blackscholes_parsec</code>
 
