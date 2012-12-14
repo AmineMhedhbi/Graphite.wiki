@@ -85,11 +85,11 @@ h2. Running an application from the PARSEC benchmark suite:
 
 We recommend using PARSEC-3.0.
 
-# Set the environment variables <code>${PARSEC_HOME}</code> and <code>${GRAPHITE_HOME}</code> to point to the root of the PARSEC and Graphite source directories respectively.
+h5. Set the environment variables <code>${PARSEC_HOME}</code> and <code>${GRAPHITE_HOME}</code> to point to the root of the PARSEC and Graphite source directories respectively.
 
 |{background:#ddd}. <code>$ cd ${PARSEC_HOME} </code>|
 
-# Download the tarball that contains the scripts and patches to setup PARSEC for Graphite.
+Download the tarball that contains the scripts and patches to setup PARSEC for Graphite.
 
 For PARSEC 3.0, do
 <code>$ wget http://github.com/downloads/mit-carbon/Graphite/setup_parsec_3.0.tar.gz</code>
