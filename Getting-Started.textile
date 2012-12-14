@@ -86,7 +86,15 @@ h2. Simulation Outputs
 
 The outputs of each simulation are placed in an automatically generated directory within the results/ directory. _(Note that this is a change from previous releases of Graphite)_.
 
-The outputs are placed in the results/$(DATE) directory where $(DATE) is of the format <pre>%Y-%m-%d_%H-%M-%S</pre>.
+The outputs are placed in the results/$(DATE)/ directory where $(DATE) is of the format <code>%Y-%m-%d_%H-%M-%S</code>. The symbolic link results/latest/ also points to the results of the most recently started simulation. For example
+
+<pre>
+$ make radix_bench_test
+$ ls results/2012-12-14_15-36-51
+carbon_sim.cfg	command  sim.out  system-default.log
+$ ls results/latest
+carbon_sim.cfg	command  sim.out  system-default.log
+</pre>
 
 
 You may want to checkout [[Adding and Running Applications]].
