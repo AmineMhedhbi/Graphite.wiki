@@ -69,7 +69,7 @@ h2. Distributing a simulation:
 
 To distribute a Graphite simulation across multiple machines, edit the [general/num_processes] and [process_map] sections of the configuration file carbon_sim.cfg.
 
-To run a Graphite simulation on two machines "server1.csail.mit.edu bq. and bq. server2.csail.mit.edu bq., make the following changes to bq.carbon_sim.cfg bq..
+To run a Graphite simulation on two machines "server1.csail.mit.edu" and "server2.csail.mit.edu", make the following changes to "carbon_sim.cfg".
 
 <pre>
 [general]
