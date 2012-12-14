@@ -96,6 +96,8 @@ h4. Step 2
 Download the tarball that contains the scripts and patches to setup PARSEC for Graphite.
 
 For PARSEC 3.0, run
+|{background:#ddd}. <code>$ cd ${PARSEC_HOME} </code>|
+
 |{background:#ddd}. <code>$ wget http://github.com/downloads/mit-carbon/Graphite/setup_parsec_3.0.tar.gz</code>|
 
 For PARSEC 2.1, run
