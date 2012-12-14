@@ -67,9 +67,9 @@ This will run the ping_pong test with 16 cores and distribute the simulation acr
 
 h2. Distributing a simulation:
 
-To distribute a Graphite simulation across multiple machines, edit the <code>[general/num_processes]</code> and <code>[process_map]</code> sections of the configuration file <code>carbon_sim.cfg</code>.
+To distribute a Graphite simulation across multiple machines, edit the [general/num_processes] and [process_map] sections of the configuration file carbon_sim.cfg.
 
-To run a Graphite simulation on two machines <code>server1.csail.mit.edu</code> and <code>server2.csail.mit.edu</code>, make the following changes to <code>carbon_sim.cfg</code>.
+To run a Graphite simulation on two machines "server1.csail.mit.edu bq. and bq. server2.csail.mit.edu bq., make the following changes to bq.carbon_sim.cfg bq..
 
 <pre>
 [general]
@@ -81,6 +81,9 @@ process1 = "server2.csail.mit.edu"
 </pre>
 
 The above technique can also be used to run a Graphite simulation on two processes belonging to the same machine. 
+
+h2. Simulation Outputs
+
 
 
 You may want to checkout [[Adding and Running Applications]].
