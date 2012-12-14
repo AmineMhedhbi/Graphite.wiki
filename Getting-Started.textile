@@ -2,11 +2,11 @@ This page explains how to obtain and build graphite along with running an applic
 
 h2. System requirements
 
-Graphite runs on Debian 6 "Squeeze" and Debian 5 "Lenny". These are the only operating systems supported.The default is cuurently set to Lenny, to run on Squeeze edit "common/Makefile.common". If you run a different operating system and would like to try out Graphite, we have found the Debian Lenny "businesscard CD image":http://www.debian.org/releases/lenny/debian-installer/ easy to install on a VM and get running. (In fact, that is how this document was tested.)
+Graphite runs on Debian 6 "Squeeze" only. If you run a different operating system and would like to try out Graphite, we have found the Debian Squeeze "businesscard CD image":http://www.debian.org/releases/squeeze/debian-installer/ easy to install on a VM and get running.
 
 h2. Installing the dependencies:
 
-Download PIN from the pintool website "PIN|Downloads":http://www.pintool.org/downloads.html. Graphite currently only works with version "45467". Untar Pin into a convenient directory.
+Download PIN from the pintool website "PIN|Downloads":http://www.pintool.org/downloads.html. Graphite currently only works with version "53271". Untar Pin into a convenient directory.
 
 Install the libraries needed for compiling (g++, make, etc...) and other required libraries:
 
@@ -50,7 +50,6 @@ Now that we have all of the dependencies and the source code we are almost ready
 
 Make the following changes to the file "Makefile.config":
 (1) Set PIN_HOME to point to the directory where you untarred Pin.
-(2) Set TARGET_ARCH to ia32 if you are running on a 32-bit system and to x86_64 if you are running on a 64-bit system.
 
 Now simply run "make" in the graphite directory to build the simulator.
 
@@ -72,13 +71,13 @@ To distribute a Graphite simulation across multiple machines, edit the <code>[ge
 
 To run a Graphite simulation on two machines <code>server1.csail.mit.edu</code> and <code>server2.csail.mit.edu</code>, make the following changes to <code>carbon_sim.cfg</code>.
 
-<pre><code>[general]
+<code>[general]
 num_processes = 2
 
 [process_map]
 process0 = "server1.csail.mit.edu"
 process1 = "server2.csail.mit.edu"
-</code></pre>
+</code>
 
 The above technique can also be used to run a Graphite simulation on two processes belonging to the same machine. 
 
