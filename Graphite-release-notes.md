@@ -1,13 +1,10 @@
 Graphite 2.1.9 Release Notes
 
-Debian Squeeze
-
-        Graphite only works with Debian Squeeze now
+  Debian Squeeze now required for graphite.
+       
+  Upgraded to Pin version 2.12.53271
   
-Pin
-    Upgraded to Pin version 2.12.53271
-        A memory leak was fixed in this Pin version
-     Switched to using the internal Pin thread spawning interface from the os-threads interface
+  Switched to using the internal Pin thread spawning interface from the os-threads interface
       
 Performance improvements
     2.5-3x performance improvement over previous release
