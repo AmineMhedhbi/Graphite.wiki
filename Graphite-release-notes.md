@@ -36,7 +36,7 @@ Regression tests
     Look at the run.sh script tools/regress and tools/regress_long for more information
 
 
-Graphite 2.0.9 Release Notes
+**Graphite 2.0.9 Release Notes**
 
     Support for Debian 6 Squeeze. Lenny is still the default. Edit "common/Makefile.common" to select Squeeze.
     Pin 2.10 now required.
