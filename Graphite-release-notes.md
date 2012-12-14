@@ -4,12 +4,10 @@ Graphite 2.1.9 Release Notes
        
   -Upgraded to Pin version 2.12.53271
   
-  Switched to using the internal Pin thread spawning interface from the os-threads interface
+  -Switched to using the internal Pin thread spawning interface from the os-threads interface
       
-Performance improvements
-    2.5-3x performance improvement over previous release
-    Most improvements obtained by removing calls to getCurrentCore() within the memory subsystem
-    Calls to this routine should be avoided except when switching from application to Pin space
+  -2.5-3x performance improvement
+    
 
 Memory subsystem
     Added Private-L1 Shared-L2 memory subsystem
