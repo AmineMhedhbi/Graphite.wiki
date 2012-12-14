@@ -85,7 +85,9 @@ h2. Running an application from the PARSEC benchmark suite:
 
 We recommend using PARSEC-3.0.
 
-h5. Set the environment variables <code>${PARSEC_HOME}</code> and <code>${GRAPHITE_HOME}</code> to point to the root of the PARSEC and Graphite source directories respectively.
+h4. Step 1
+
+Set the environment variables <code>${PARSEC_HOME}</code> and <code>${GRAPHITE_HOME}</code> to point to the root of the PARSEC and Graphite source directories respectively.
 
 |{background:#ddd}. <code>$ cd ${PARSEC_HOME} </code>|
 
