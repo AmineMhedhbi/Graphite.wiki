@@ -1,4 +1,4 @@
-Graphite 2.1.9 Release Notes
+**Graphite 2.1.9 Release Notes**
 
   -Debian Squeeze now required for graphite.
        
