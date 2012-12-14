@@ -1,6 +1,7 @@
 Graphite 2.1.9 Release Notes
 
 Debian Squeeze
+
         Graphite only works with Debian Squeeze now
   
 Pin
