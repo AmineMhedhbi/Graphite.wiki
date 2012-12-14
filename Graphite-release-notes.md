@@ -25,21 +25,17 @@ Memory subsystem
 
 
 PARSEC Support
-
     Graphite is now integrated with PARSEC 3.0 with better support for compiling and running benchmarks
     blackscholes, swaptions, canneal, fluidanimate, streamcluster work in both full and lite Graphite modes
 
 DSENT
-
     The DSENT network power modeling tool is now used (in place of Orion) for modeling the energy of both electrical and optical on-chip networks
 
 Optical
-
     Network model (atac) that uses optical links for broadcasts/long-distance unicasts
     Both performance and power modeling for this network is done
 
 Regression tests
-
     New infrastructure for running regression tests
     Look at the run.sh script tools/regress and tools/regress_long for more information
 
