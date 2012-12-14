@@ -1,6 +1,6 @@
 **Graphite 2.1.9 Release Notes**
 
-  -Debian Squeeze now required for graphite.
+  -Debian Squeeze is now required for graphite.
        
   -Upgraded to Pin version 2.12-53271
   
