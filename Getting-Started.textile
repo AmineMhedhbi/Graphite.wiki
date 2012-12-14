@@ -84,6 +84,9 @@ The above technique can also be used to run a Graphite simulation on two process
 
 h2. Simulation Outputs
 
+The outputs of each simulation are placed in an automatically generated directory within the results/ directory. _(Note that this is a change from previous releases of Graphite)_.
+
+The outputs are placed in the results/$(DATE) directory where $(DATE) is of the format <pre>%Y-%m-%d_%H-%M-%S</pre>.
 
 
 You may want to checkout [[Adding and Running Applications]].
