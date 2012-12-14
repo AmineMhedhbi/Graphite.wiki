@@ -83,27 +83,20 @@ This tells the simulator to use the configuration file found at ${GRAPHITE_HOME}
 
 h2. Running an application from the PARSEC benchmark suite:
 
+We recommend using PARSEC-3.0.
+
 Set the environment variables <code>${PARSEC_HOME}</code> and <code>${GRAPHITE_HOME}</code> to point to the root of the PARSEC and Graphite source directories respectively.
 
 |{background:#ddd}. <code>$ cd ${PARSEC_HOME} </code>|
 
-Next, start building the tools in PARSEC using the gcc configuration file and populate the benchmark directories with a copy of the gcc build configuration:
+Download the tarball that contains the scripts and patches to setup PARSEC for Graphite.
+Note: In the following commands X refers to either 2.1 or 3.0 depending on which PARSEC version you wish to use.
+<code>$ wget http://github.com/downloads/mit-carbon/Graphite/setup_parsec_X.tar.gz</code>
+Next, extract the contents of the tarball.
+<code>$ tar -zxvf setup_parsec_X.tar.gz</code>
+Run the script that automatically sets up the build configuration files, untars the inputs and applies patches.
+<code>$ ./setup_parsec_X/run.sh</code>
 
-|{background:#ddd}. <code>$ ./bin/parsecmgmt -a build -p tools </code>|
-|{background:#ddd}. <code>$ ./bin/bldconfadd -n graphite -c gcc -f </code>|
-
-Next, use the configuration file located here to build the applications: "graphite.bldconf":http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf. Place that file in the ${PARSEC_HOME}/config directory. 
-
-|{background:#ddd}. <code>$ wget http://github.com/downloads/mit-carbon/Graphite/graphite.bldconf -O ${PARSEC_HOME}/config/graphite.bldconf </code>|
-
-Edit <code>graphite.bldconf</code> to set the GRAPHITE_HOME variable to the root of your Graphite source tree.
-
-Next build the PARSEC applications and kernels using the <code>graphite.bldconf</code> configuration file:
-
-|{background:#ddd}. <code>$ ./bin/parsecmgmt -a build -p apps -c graphite </code>|
-|{background:#ddd}. <code>$ ./bin/parsecmgmt -a build -p kernels -c graphite </code>|
-
-Then return to the Graphite home directory.
 
 |{background:#ddd}. <code>$ cd ${GRAPHITE_HOME} </code>|
 
