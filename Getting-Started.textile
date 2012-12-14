@@ -71,13 +71,14 @@ To distribute a Graphite simulation across multiple machines, edit the <code>[ge
 
 To run a Graphite simulation on two machines <code>server1.csail.mit.edu</code> and <code>server2.csail.mit.edu</code>, make the following changes to <code>carbon_sim.cfg</code>.
 
-<code>[general]
+<pre>
+[general]
 num_processes = 2
 
 [process_map]
 process0 = "server1.csail.mit.edu"
 process1 = "server2.csail.mit.edu"
-</code>
+</pre>
 
 The above technique can also be used to run a Graphite simulation on two processes belonging to the same machine. 
 
