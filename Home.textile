@@ -1,3 +1,7 @@
+_*These pages are being updated now. Please check back in a few hours*_
+
+***
+
 Welcome to the Graphite github page. Documentation for using the Graphite Simulator is provided below. To learn more about the research (papers / team) see the Carbon Research Group's "Graphite":https://groups.csail.mit.edu/carbon/graphite page. The Graphite source code is released under the standard MIT license.  Please see the LICENSE file in the top level of the source tree for details.
 
 Please send any questions or comments to: graphite-sim [AT] googlegroups [DOT] com . 
