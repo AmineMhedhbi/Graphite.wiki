@@ -1,17 +1,15 @@
 **Graphite 2.1.9 Release Notes**
 
-  -Debian Squeeze is now required for graphite.
+* Debian Squeeze is now required for graphite.
        
-  -Upgraded to Pin version 2.12-53271
+* Upgraded to Pin version 2.12-53271
   
-  -Switched to using the internal Pin thread spawning interface from the os-threads interface
+* Switched to using the internal Pin thread spawning interface from the os-threads interface
       
-  -2.5-3x performance improvement
+* 2.5-3x performance improvement
     
-
-Memory subsystem
-    Added Private-L1 Shared-L2 memory subsystem
-        The Shared-L2 is distributed among all the tiles on the processor
+* Added Private-L1 Shared L2 memory subsystem
+  * The Shared-L2 is distributed among all the tiles on the processor
         The directory entry is placed along with the L2 cache tags
             Both full-map and limited directories (see carbon_sim.cfg) are supported
     Changed some of the interfaces for the cache models
