@@ -94,23 +94,13 @@ Set the environment variables <code>${PARSEC_HOME}</code> and <code>${GRAPHITE_H
 
 h4. Step 2
 
-Download the tarball that contains the scripts and patches to setup PARSEC for Graphite.
+_Note: In the following commands, substitute "X" with either 2.1 or 3.0 depending on which PARSEC version you wish to use._
 
-For PARSEC 3.0, run
+Copy the PARSEC setup scripts and patches to the PARSEC installation directory.
 
-|{background:#ddd}. $ wget http://github.com/downloads/mit-carbon/Graphite/setup_parsec_3.0.tar.gz|
-
-For PARSEC 2.1, run
-
-|{background:#ddd}. $ wget http://github.com/downloads/mit-carbon/Graphite/setup_parsec_2.1.tar.gz|
+|{background:#ddd}. $ cp -r ${GRAPHITE_HOME}/tools/parsec/setup_parsec_X ${PARSEC_HOME}|
 
 h4. Step 3
-
-_Note: In the following commands, substitute X for either 2.1 or 3.0 depending on which PARSEC version you wish to use._
-
-Extract the contents of the tarball.
-
-|{background:#ddd}. $ tar -zxvf setup_parsec_X.tar.gz|
 
 Run the script that automatically sets up the build configuration files, untars the inputs and applies patches.
 
@@ -125,11 +115,11 @@ Return to the Graphite home directory.
 
 |{background:#ddd}. $ cd ${GRAPHITE_HOME}|
 
-Edit <code>tests/Makefile.parsec</code> to set PARSEC_HOME to point to the root of the PARSEC installation directory and PARSEC_LOCAL to point to the directory in the Graphite installation where PARSEC is run from (Note: using the default value of PARSEC_LOCAL should suffice).  
+Edit <code>tests/Makefile.parsec</code> to set PARSEC_HOME to point to the root of the PARSEC installation directory and PARSEC_LOCAL to point to the directory within the Graphite installation where PARSEC is run from (Note: using the default value of PARSEC_LOCAL should suffice).  
 
 |{background:#ddd}. $ make setup_parsec|
 
-The above make rule with create PARSEC shadow directories and symbolic links to your PARSEC installation. This enables multiple users in different graphite branches to run PARSEC apps with a single install.
+The above make rule will create PARSEC shadow directories and symbolic links to your PARSEC installation. This enables multiple users in different graphite branches to run PARSEC apps with a single install.
 
 h4. Step 5
 
@@ -146,9 +136,12 @@ For PARSEC 2.1, blackscholes, swaptions and fluidanimate work in full & lite mod
 
 h2. Regression Suite:
 
-Graphite has a regression suite to ensure that code changes don't have adverse effects on existing applications. This can be beneficial if you are implementing a new model and want to make sure that it doesn't introduce any bugs. To run the regression suite simply type:
+Graphite has a regression suite to ensure that code changes don't have adverse effects on existing applications. This can be beneficial if you are implementing a new model and want to make sure that it doesn't introduce any bugs.
+
+To run the fast regression suite (a few minutes), type:
 
 |{background:#ddd}. $ make regress_quick|
 
+To run the larger regression suite (3-7 hrs depending on your machine configuration), type:
 
-
+|{background:#ddd}. $ make regress_bench|
