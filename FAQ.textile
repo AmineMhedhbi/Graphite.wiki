@@ -1,6 +1,6 @@
 h3. Graphite won't build on my system! What do I do?
 
-See [[Getting Started]]. Are you running Debian Lenny? (Ubuntu or other Debian flavors don't count.) Have you installed all of the dependencies (PIN, boost, etc.)? If so, shoot us an email!
+See [[Getting Started]]. Are you running Debian Squeeze? (Ubuntu or other Debian flavors don't count.) Have you installed all of the dependencies (PIN, boost, etc.)? If so, shoot us an email!
 
 h3. How can I configure the simulator?
 
@@ -10,7 +10,7 @@ Configuration is contained in the file "carbon_sim.cfg" in the root directory. T
 
 h3. How do I view the simulation outputs (e.g, cache miss rate, network latencies, instruction count, etc)?
 
-Graphite writes all simulation outputs to a directory which can configured using the parameter "general/output_dir" in the file "carbon_sim.cfg" (by default, this directory is "./output_files"). Look at "sim.out" in this output directory to view the simulation outputs.
+Graphite writes all simulation outputs to a directory which is automatically generated under runtime. For details, look at [[Simulation Outputs]].
 
 h3. How can I build my application with Graphite?
 
