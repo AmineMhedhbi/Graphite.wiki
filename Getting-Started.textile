@@ -2,7 +2,7 @@ This page explains how to obtain and build graphite along with running an applic
 
 h2. System requirements
 
-Graphite runs on Debian 6 "Squeeze" only. If you run a different operating system and would like to try out Graphite, we have found the Debian Squeeze "businesscard CD image":http://www.debian.org/releases/squeeze/debian-installer/ easy to install on a VM and get running.
+Graphite runs on Debian 6 "Squeeze" only. If you run a different operating system and would like to try out Graphite, we have found the Debian Squeeze "businesscard CD image":http://www.debian.org/releases/squeeze/debian-installer/ easy to install on a VM and get running. We only support 64-bit host and target architectures.
 
 h2. Installing the dependencies:
 
