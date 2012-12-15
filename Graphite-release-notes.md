@@ -7,7 +7,6 @@
 * Switched to using the internal Pin thread spawning interface from the os-threads interface
       
 * 2.5-3x performance improvement
-    
 * Added Private-L1 Shared L2 memory subsystem
   * The Shared-L2 is distributed among all the tiles on the processor
         The directory entry is placed along with the L2 cache tags
