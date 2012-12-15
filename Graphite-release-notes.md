@@ -11,7 +11,7 @@
 * Changed three interface functions for the cache models
   * The changes are in fetching/storing/invalidating the cache tag
   * Allows for maintaining more accurate access counters and energy information
-  * Look at [[Cache Interface Changes]] for more information and guidance on how to switch over
+  * Look at [[Cache Interface Changes (2.1.9 Release)]] for more information and guidance on how to switch over
 * Switched to using the internal Pin thread spawning interface from the os-threads interface
 * Graphite is now integrated with PARSEC 3.0 with better support for compiling and running benchmarks
   * blackscholes, swaptions, canneal, fluidanimate, streamcluster work in both full and lite modes
