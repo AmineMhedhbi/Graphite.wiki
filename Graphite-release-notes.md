@@ -21,7 +21,7 @@
 * Optical network model (atac)
   * Network model (atac) is integrated that uses optical links for broadcasts/long-distance unicasts
   * Both performance and power modeling for this network is done
-* Lots of bug fixes
+* Miscellaneous bug fixes
 
 ### Graphite 2.0.9 Release Notes
 
