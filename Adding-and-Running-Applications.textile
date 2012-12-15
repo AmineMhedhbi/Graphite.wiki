@@ -85,37 +85,37 @@ h3. Compiling an application to be run with the simulator:
 
 If the application does not use any Carbon API functions like CarbonSpawnThread(), CarbonMutexLock(), CarbonBarrierWait(), etc., you can skip this step and proceed to the <code>Linking an application</code> section. If it does use Carbon API functions, the application needs to be compiled by pointing to the relevant include files within the Graphite directory. To do this, add the following compiler flags:
 
-<code>
--I${GRAPHITE_HOME}/common/misc -I${GRAPHITE_HOME}/common/user
-</code>
+<pre>
+-I${GRAPHITE_HOME}/common/user
+</pre>
 
 h3. Linking an application to be run with the simulator:
 
 Due to the fact that the simulator needs to call several function from the application's binary we need to link the application with a Graphite library and tell the linker to include some symbols that aren't directly referenced in the application. To do this use the following linker flags:
 
 <code>
--static -u CarbonStartSim -u CarbonStopSim -u pthread_create -u pthread_join -L${GRAPHITE_HOME}/lib -L${GRAPHITE_HOME}/os-services-25032-gcc.4.0.0-linux-ia32_intel64/intel64 -L${GRAPHITE_HOME}/contrib/orion -pthread -lcarbon_sim -lorion -los-services -lboost_filesystem-mt -lboost_system-mt -pthread -lstdc++ -lm
+-static -u CarbonStartSim -u CarbonStopSim -u pthread_create -u pthread_join -L${GRAPHITE_HOME}/lib -L${GRAPHITE_HOME}/contrib/dsent -lcarbon_sim -ldsent-contrib -lboost_filesystem-mt -lboost_system-mt -pthread -lstdc++ -lm
 </code>
 
 h3. Running an application outside of the build system:
 
 To run an application outside of the build system you need to first setup the CARBON_PROCESS_INDEX to 0 for a single simulation. This environment variable is set to different values for each process by our spawning script when running distributed simulations.
 
-|{background:#ddd}. <code>$ export CARBON_PROCESS_INDEX=0 </code>|
+|{background:#ddd}. $ export CARBON_PROCESS_INDEX=0|
 
 Next you need to run the application under pin using graphite as the pin tool as follows.
 
 |{background:#ddd}. <code>$ ${PIN_HOME}/intel64/bin/pinbin -mt -t ${GRAPHITE_HOME}/lib/pin_sim -c ${GRAPHITE_HOME}/carbon_sim.cfg -- [PATH/TO/YOUR/APPLICATION]</code>|
 
-This tells the simulator to use the configuration file found at ${GRAPHITE_HOME}/carbon_sim.cfg and to run the application located at [PATH/TO/YOUR/APPLICATOIN]. 
+This tells the simulator to use the configuration file found at ${GRAPHITE_HOME}/carbon_sim.cfg and to run the application located at [PATH/TO/YOUR/APPLICATION]. 
 
 h2. Running an application from the PARSEC benchmark suite:
 
-We recommend using PARSEC-3.0.
+We recommend using "PARSEC 3.0":http://parsec.cs.princeton.edu/.
 
 h4. Step 1
 
-Set the environment variables <code>${PARSEC_HOME}</code> and <code>${GRAPHITE_HOME}</code> to point to the root of the PARSEC and Graphite source directories respectively.
+Set the environment variables <code>${PARSEC_HOME}</code> and <code>${GRAPHITE_HOME}</code> to point to the root of the PARSEC and Graphite installation directories respectively. Change to the PARSEC installation directory. 
 
 |{background:#ddd}. <code>$ cd ${PARSEC_HOME} </code>|
 
