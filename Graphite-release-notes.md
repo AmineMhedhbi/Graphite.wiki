@@ -1,4 +1,4 @@
-**Graphite 2.1.9 Release Notes**
+h2. Graphite 2.1.9 Release Notes
 
 * Debian Squeeze is now required for graphite.
 * Upgraded to Pin version 2.12-53271
@@ -24,7 +24,7 @@
   * Both performance and power modeling for this network is done
 * Lots of bug fixes
 
-**Graphite 2.0.9 Release Notes**
+h2. Graphite 2.0.9 Release Notes
 
 * Support for Debian 6 Squeeze. Lenny is still the default. Edit "common/Makefile.common" to select Squeeze.
 * Pin 2.10 now required.
