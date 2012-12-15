@@ -2,15 +2,13 @@ This document covers the layout of Graphite's directory structure and important 
 
 h1. /
   * [[directory_structure#/common]]: This contains all of the simulator 'back-end' functionality.
-  * [[directory_structure#/demo]]: This contains mostly obsolete independent test applications or 'demos'.
-  * [[directory_structure#/docs]]: This contains sparse documentation of some simulator features.         
-  * [[directory_structure#/os-services-25032-gcc.4.0.0-linux-ia32_intel64]]: A threading library from Pin that probably should be moved to a separate directory -- we don't edit this directly.
-  * [[directory_structure#/output_files]]: The default location for generated files to appear.                                                                                                 
+  * [[directory_structure#/docs]]: This contains sparse documentation of some simulator features.                                                                                                      
   * [[directory_structure#/pin]]: Code for the Pin front-end of the simulator. Process initialization, memory redirection, instruction rewriting, and all back-end entry-points are contained here.
   * [[directory_structure#/qemu]]: An obselete QEMU-based front-end for the simulator. Extremely out of date.                                                                                      
-  * [[directory_structure#/results]]: Default location for output files from the batch job script. See [[directory_structure#tools]].                                                              
-  * [[directory_structure#/tests]]: Tests and benchmarks for the simulator.                                                                                                                        
-  * [[directory_structure#/tools]]: Helper tools for the simulator. Includes scripts to parse logs, to run batches of tests, as well as some obsolete code.                                        
+  * [[directory_structure#/results]]: Location where simulation output files are placed. Default location for output files from the batch job script. See [[directory_structure#tools]].                                                              
+  * [[directory_structure#/tests]]: Tests and benchmarks for the simulator.                                                                                                             
+  * [[directory_structure#/tools]]: Helper tools for the simulator. Includes scripts to parse logs, to run batches of tests, as well as some obsolete code.
+  * [[directory_structure#/contrib]]: External contributions to the Graphite models. For now, DSENT, a network power modeling tool is placed here.                                     
 
 h1. /common
 
