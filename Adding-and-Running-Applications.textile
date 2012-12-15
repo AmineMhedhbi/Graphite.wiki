@@ -94,7 +94,9 @@ h3. Linking an application to be run with the simulator:
 Due to the fact that the simulator needs to call several function from the application's binary we need to link the application with a Graphite library and tell the linker to include some symbols that aren't directly referenced in the application. To do this use the following linker flags:
 
 <pre>
--static -u CarbonStartSim -u CarbonStopSim -u pthread_create -u pthread_join -L${GRAPHITE_HOME}/lib -L${GRAPHITE_HOME}/contrib/dsent -lcarbon_sim -ldsent-contrib -lboost_filesystem-mt -lboost_system-mt -pthread -lstdc++ -lm
+-static -u CarbonStartSim -u CarbonStopSim -u pthread_create -u pthread_join
+-L${GRAPHITE_HOME}/lib -L${GRAPHITE_HOME}/contrib/dsent
+-lcarbon_sim -ldsent-contrib -lboost_filesystem-mt -lboost_system-mt -pthread -lstdc++ -lm
 </pre>
 
 h3. Running an application outside of the build system:
@@ -164,7 +166,7 @@ Run <code>make [app]_parsec</code> to simulate <code>[app]</code> with Graphite 
 
 For example, to run blackscholes,
 
-|{background:#ddd}. <code>$ make blackscholes_parsec</code>|
+|{background:#ddd}. $ make blackscholes_parsec|
 
 h4 Benchmarks that work
 
@@ -175,7 +177,7 @@ h2. Regression Suite:
 
 Graphite has a regression suite to ensure that code changes don't have adverse effects on existing applications. This can be beneficial if you are implementing a new model and want to make sure that it doesn't introduce any bugs. To run the regression suite simply type:
 
-|{background:#ddd}. <code>$ make regress_quick </code>|
+|{background:#ddd}. $ make regress_quick|
 
 
 
