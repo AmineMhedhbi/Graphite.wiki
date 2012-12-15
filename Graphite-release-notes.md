@@ -17,7 +17,7 @@
   * blackscholes, swaptions, canneal, fluidanimate, streamcluster work in both full and lite modes
   * freqmine works in lite mode only
 * The DSENT network power modeling tool is now used (in place of Orion)
-  * It models the energy of both electrical and optical on-chip networks
+  * It models the energy of electrical routers and links as well as optical links
 * Optical network model (atac)
   * Network model (atac) is integrated that uses optical links for broadcasts/long-distance unicasts
   * Both performance and power modeling for this network is done
