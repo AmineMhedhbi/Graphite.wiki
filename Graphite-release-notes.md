@@ -10,7 +10,6 @@
   * Both full-map and limited directories (see carbon_sim.cfg) are supported
 * Changed three interface functions for the cache models
   * The changes are in fetching/storing/invalidating the cache tag
-  * Now the entire cache line tag is copied back & forth. Earlier, a pointer into the cache tags was returned
   * Allows for maintaining more accurate access counters and energy information
   * Look at [[Cache Interface Changes]] for more information and guidance on how to switch over
 * Switched to using the internal Pin thread spawning interface from the os-threads interface
