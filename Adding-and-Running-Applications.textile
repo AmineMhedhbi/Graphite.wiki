@@ -88,7 +88,7 @@ We recommend using "PARSEC 3.0":http://parsec.cs.princeton.edu/.
 
 h4. Step 1
 
-Set the environment variables <code>${PARSEC_HOME}</code> and <code>${GRAPHITE_HOME}</code> to point to the root of the PARSEC and Graphite installation directories respectively. Change to the PARSEC installation directory. 
+Download "PARSEC":http://parsec.cs.princeton.edu/. Set the environment variables <code>${PARSEC_HOME}</code> and <code>${GRAPHITE_HOME}</code> to point to the root of the PARSEC and Graphite installation directories respectively. Change to the PARSEC installation directory. 
 
 |{background:#ddd}. $ cd ${PARSEC_HOME}|
 
