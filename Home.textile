@@ -12,6 +12,7 @@ h3. Documentation Pages
   * [[Graphite Release Notes]]
   * [[Getting Started]]
   * [[Adding and Running Applications]]
+  * [[Simulation Outputs]]
   * [[DirectoryStructure]]
   * [[Coding Style Guide]]
   * [[Submitting Patches]]
