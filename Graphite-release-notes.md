@@ -30,7 +30,7 @@
   * Network model performs just instantiation of routers and links as well as route computation
   * Latency calculation, contention modeling, energy counters update, forwarding network packet, etc. automatically performed
   * Location: `common/network/components/router/`, `common/network/components/link`
-  * Look at the `emesh_hop_by_hop` and `atac` network models for examples
+  * Look at the `emesh_hop_by_hop` and `atac` network models for usage examples
 * Miscellaneous bug fixes
 
 ### Graphite 2.0.9 Release Notes
