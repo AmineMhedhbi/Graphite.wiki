@@ -17,4 +17,4 @@ void setCacheLineInfo(IntPtr address, CacheLineInfo* cache_line_info);
 
 These functions copy the entire CacheLineInfo from the cache into the cache controller and mimic what happens in a real SRAM tag array. The <code>invalidateCacheLine()</code> function has also been taken away for the same reason and replaced using a combination of <code>getCacheLineInfo()</code> and <code>setCacheLineInfo()</code>.
 
-Adjusting your memory subsystem models that have been written assuming the old APIs' should be easy and for an example, look at the memory subsystem models already present within Graphite (pr_l1_pr_l2_dram_directory_msi, pr_l1_pr_l2_dram_directory_mosi, pr_l1_sh_l2_msi).
+Adjusting your memory subsystem models that have been written assuming the old APIs' should be easy and for an example, look at the memory subsystem models already present within Graphite (<code>pr_l1_pr_l2_dram_directory_msi, pr_l1_pr_l2_dram_directory_mosi, pr_l1_sh_l2_msi</code>).
