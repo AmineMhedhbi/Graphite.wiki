@@ -6,6 +6,9 @@
 * Switched to using the internal Pin thread spawning interface from the os-threads interface
 * 2.5-3x performance improvement
   * Most improvement from removing redundant calls to getCurrentCore() from the memory subsytem models
+* New infrastructure for running simulations and viewing outputs
+  * All simulation outputs now reside in dynamically created directories and no longer overwrite each other
+  * For more information, look at [[Simulation Outputs]]
 * Added Private-L1 Shared L2 memory subsystem
   * The Shared-L2 is distributed among all the tiles on the processor
   * The directory entries are co-located with the L2 cache tags
