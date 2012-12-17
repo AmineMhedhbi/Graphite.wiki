@@ -22,6 +22,7 @@
 * Graphite is now integrated with PARSEC 3.0 with better support for compiling and running benchmarks
   * blackscholes, swaptions, canneal, fluidanimate, streamcluster work in both full and lite modes
   * freqmine works in lite mode only
+  * For more information, look at [[Adding and Running Applications]]
 * The DSENT network power modeling tool is now used (in place of Orion)
   * It models the energy of electrical routers and links as well as optical links
   * Location: `contrib/dsent`
