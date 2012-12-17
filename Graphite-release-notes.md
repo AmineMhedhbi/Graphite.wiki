@@ -31,6 +31,7 @@
   * Latency calculation, contention modeling, energy counters update, forwarding network packet, etc. automatically performed
   * Location: `common/network/components/router/`, `common/network/components/link`
   * Look at the `emesh_hop_by_hop` and `atac` network models for usage examples
+* Removed a lot of obsolete tests
 * Miscellaneous bug fixes
 
 ### Graphite 2.0.9 Release Notes
