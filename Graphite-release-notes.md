@@ -2,7 +2,7 @@
 
 * Debian Squeeze is now required for graphite.
 * Upgraded to Pin version 2.12-53271
-* Only 64-bit target and host architectures supported
+* Only 64-bit target and host architectures are now supported
 * Switched to using the internal Pin thread spawning interface from the os-threads interface
 * 2.5-3x performance improvement
   * Most improvement from removing redundant calls to getCurrentCore() from the memory subsytem models
