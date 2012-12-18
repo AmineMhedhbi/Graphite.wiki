@@ -12,6 +12,7 @@ Install the libraries needed for compiling (g++, make, etc...) and other require
 
 |{background:#ddd}.$ sudo apt-get update|
 |{background:#ddd}.$ sudo apt-get install build-essential|
+|{background:#ddd}.$ sudo apt-get install libtool automake autoconf autotools-dev|
 
 Graphite has been tested with Boost version 1.42 on squeeze.
 
