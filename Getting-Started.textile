@@ -8,7 +8,7 @@ h2. Installing the dependencies:
 
 Download PIN from the pintool website "PIN|Downloads":http://www.pintool.org/downloads.html. Graphite currently only works with version "53271". Untar Pin into a convenient directory.
 
-Install the libraries needed for compiling (g++, make, etc...) and other required libraries:
+Install the libraries needed for compiling (g++, make, libtool, etc...) and other required libraries:
 
 |{background:#ddd}.$ sudo apt-get update|
 |{background:#ddd}.$ sudo apt-get install build-essential|
