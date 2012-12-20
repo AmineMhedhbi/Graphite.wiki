@@ -49,8 +49,8 @@ h2. Building the simulator:
 
 Now that we have all of the dependencies and the source code we are almost ready to build Graphite. First, however we must configure a few details in the build system to configure paths of installed dependencies.
 
-Make the following changes to the file "Makefile.config":
-(1) Set PIN_HOME to point to the directory where you untarred Pin.
+Make the following change to the file "Makefile.config":
+Set PIN_HOME to point to the directory where you untarred Pin.
 
 Now simply run "make" in the graphite directory to build the simulator.
 
