@@ -6,7 +6,7 @@ Graphite runs on Debian 6 "Squeeze" only. If you run a different operating syste
 
 h2. Installing the dependencies:
 
-Download PIN from the pintool website "PIN|Downloads":http://www.pintool.org/downloads.html. Graphite currently only works with version "53271". Untar Pin into a convenient directory.
+Download PIN from the pintool website "PIN|Downloads":http://www.pintool.org/downloads.html. Graphite currently works with version "53271". Apparently "53271" is no longer available on the pintool website, so new users should download "49306". Untar Pin into a convenient directory.
 
 Install the libraries needed for compiling (g++, make, libtool, etc...) and other required libraries:
 
