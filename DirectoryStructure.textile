@@ -14,7 +14,7 @@ h1. /common
 
   * [[directory_structure#/common/config]]: An independent parser library used to implement the Config class, confusingly also named config::Config.
   * [[directory_structure#/common/tile]]: Contains code for the management of a single tile in the simulator. It contains the back-end code for the computation core, memory management, cache coherence protocols. Also contains the core-side (client-side) aspects of syscall modeling. In some sense, the Tile class itself is simply a container for sub-classes that are responsible for different aspects of the system
-  * [[directory_structure#/common/tile/core]]: Contains code for the components associated to the core (the CPU) included in each tile.  Includes models for the branch predictor and datapath.
+  * [[/common/tile/core|directorystructure#commontilecore]]: Contains code for the components associated to the core (the CPU) included in each tile.  Includes models for the branch predictor and datapath.
   * [[directory_structure#/common/tile/memory_subsystem]]: Contains the models for the memory hierarchy model, which includes memory management (memory controller, dram directory, cache) and cache coherence protocols.
   * [[directory_structure#/common/misc]]: Contains miscellaneous code for a lot of different tasks; this is something of a dumping ground.                                                     
   * [[directory_structure#/common/network]]: Contains code for networks contained at each tile in the simulator.                                                                                                                 
