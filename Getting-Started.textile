@@ -2,11 +2,11 @@ This page explains how to obtain and build graphite along with running an applic
 
 h2. System requirements
 
-Graphite runs on Debian 6 "Squeeze" only. If you run a different operating system and would like to try out Graphite, we have found the Debian Squeeze "businesscard CD image":http://www.debian.org/releases/squeeze/debian-installer/ easy to install on a VM and get running. We only support 64-bit host and target architectures.
+Graphite currently works on both Debian 6 "Squeeze" and Ubuntu 12.04. We recommend Ubuntu for new users and may stop supporting Debian at some point in the future. If you run a different operating system and would like to try out Graphite, we have had good luck running Graphite on Debian and Ubuntu in a virtual machine (with some performance penalty).  "VMWare Player":https://my.vmware.com/web/vmware/free#desktop_end_user_computing/vmware_player/6_0|PLAYER-600-A|product_downloads is available for free for a variety of platforms and has an easy, streamlined process for installing these OSes.  We only support 64-bit host and target architectures.
 
 h2. Installing the dependencies:
 
-Download PIN from the pintool website "PIN|Downloads":http://www.pintool.org/downloads.html. Graphite currently works with version "53271". Apparently "53271" is no longer available on the pintool website, so new users should download "49306". Untar Pin into a convenient directory.
+Download Pin from the pintool website "Pin|Downloads":http://www.pintool.org/downloads.html. Graphite currently works with version "58423". (Note: The Pin maintainers are no longer keeping all the old versions available on the pintool website so you may not be able to find this specific version. If this happens, try other close versions and please let us know on the graphite-sim Google group mailing list.) Untar Pin into a convenient directory.
 
 Install the libraries needed for compiling (g++, make, libtool, etc...) and other required libraries:
 
@@ -14,9 +14,9 @@ Install the libraries needed for compiling (g++, make, libtool, etc...) and othe
 |{background:#ddd}.$ sudo apt-get install build-essential|
 |{background:#ddd}.$ sudo apt-get install libtool automake autoconf autotools-dev|
 
-Graphite has been tested with Boost version 1.42 on squeeze.
+Graphite requires Boost version 1.48 on Ubuntu. For Squeeze, we recommend version 1.42 (substitute 42 for 48 in the command below).
 
-|{background:#ddd}.$ sudo apt-get install libboost1.42-dev libboost-filesystem1.42-dev libboost-system1.42-dev|
+|{background:#ddd}.$ sudo apt-get install libboost1.48-dev libboost-filesystem1.48-dev libboost-system1.48-dev|
 
 If you are developing on Graphite, then you will probably want to use version control. Graphite uses git:
 
@@ -56,6 +56,10 @@ Now simply run "make" in the graphite directory to build the simulator.
 
 |{background:#ddd}. $  make|
 
+To test your build, run the following command and watch for errors (warnings are OK):
+
+|{background:#ddd}. $  make ping_pong_app_test|
+
 h2. Configuring Graphite:
 
 One important aspect of graphite is configuring the different models used for simulation. To do this edit the "carbon_sim.cfg" file (which is loaded by default) or instruct the simulator to use a separate config file using the "-c" command line argument.
@@ -83,4 +87,4 @@ process1 = "server2.csail.mit.edu"
 
 The above technique can also be used to run a Graphite simulation on two processes belonging to the same machine. 
 
-You may want to checkout [[Adding and Running Applications]].
+You're now ready to move on to [[Adding and Running Applications]].
