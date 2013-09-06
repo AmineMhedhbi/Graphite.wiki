@@ -76,6 +76,7 @@ Set the environment variables <code>${GRAPHITE_HOME}</code> and <code>${PIN_HOME
 
 |{background:#ddd}. $ export GRAPHITE_HOME=[PATH/TO/GRAPHITE]|
 |{background:#ddd}. $ export PIN_HOME=[PATH/TO/PIN]|
+|{background:#ddd}. $ export LD_LIBRARY_PATH=${PIN_HOME}/intel64/runtime|
 
 h3. Compiling an application to be run with the simulator:
 
