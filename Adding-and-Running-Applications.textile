@@ -92,7 +92,7 @@ Due to the fact that the simulator needs to call several functions from the appl
 <pre>
 -static -u CarbonStartSim -u CarbonStopSim -u pthread_create -u pthread_join
 -L${GRAPHITE_HOME}/lib -L${GRAPHITE_HOME}/contrib/dsent
--lcarbon_sim -ldsent-contrib -lboost_filesystem-mt -lboost_system-mt -pthread -lstdc++ -lm
+-lcarbon_sim -ldsent_contrib -lboost_filesystem-mt -lboost_system-mt -pthread -lstdc++ -lm
 </pre>
 
 h3. Running an application outside of the build system:
