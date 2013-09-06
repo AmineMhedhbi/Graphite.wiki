@@ -87,7 +87,7 @@ If the application does not use any Carbon API functions like CarbonSpawnThread(
 
 h3. Linking an application to be run with the simulator:
 
-Due to the fact that the simulator needs to call several function from the application's binary we need to link the application with a Graphite library and tell the linker to include some symbols that aren't directly referenced in the application. To do this use the following linker flags:
+Due to the fact that the simulator needs to call several functions from the application's binary we need to link the application with a Graphite library and tell the linker to include some symbols that aren't directly referenced in the application. To do this use the following linker flags:
 
 <pre>
 -static -u CarbonStartSim -u CarbonStopSim -u pthread_create -u pthread_join
