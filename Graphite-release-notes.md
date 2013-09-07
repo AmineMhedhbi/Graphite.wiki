@@ -1,3 +1,38 @@
+### Graphite 2.2.23 Release Notes
+* Graphite now works with Ubuntu 12.04
+  * See instructions on github wiki for how to run with Ubuntu
+
+* Pin
+  * Graphite works with latest Pin version 2.12-58423
+
+* PARSEC
+  * facesim works in full & lite modes
+  * dedup, ferret, bodytrack work in lite mode only
+
+* Internal representation of target time
+  * Changed internal representation of target time from cycles to picosec (see common/misc/time_types.h) to enable easier implementation of multiple clock domains, DVFS, etc.
+ 
+* Added instruction buffer
+  * Reduces target energy and host simulation time by fetching a cache line worth of instructions from the L1-Icache in the IF stage and then reading locally from them
+
+* Makefile
+  * Enable automatic recompilation when changing *.h (previously, this was broken)
+  * Graphite can be compiled in parallel using the -j option
+
+* Power Modeling
+  * Enable specifying temperature from the config file (temperature affects leakage power)
+
+* Regression infrastructure
+  * tools/regress/run.sh for running regressions
+  * tools/regress/config.py for configuring regressions
+
+* Minor bug fixes
+  * Handling of dynamic instructions now immediate
+
+* Code cleanup
+  * Removed 2nd user and memory networks
+  * Removed basic block packaging of instructions (also improved performance)
+
 ### Graphite 2.1.9 Release Notes
 
 * Debian Squeeze is now required for graphite.
