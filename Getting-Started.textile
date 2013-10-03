@@ -6,7 +6,7 @@ Graphite currently works on both Debian 6 "Squeeze" and Ubuntu 12.04. We recomme
 
 h2. Installing the dependencies:
 
-Download Pin from the pintool website "Pin|Downloads":http://www.pintool.org/downloads.html. Graphite currently works with version "58423". (Note: The Pin maintainers are no longer keeping all the old versions available on the pintool website so you may not be able to find this specific version. If this happens, try other close versions and please let us know on the graphite-sim Google group mailing list.) Untar Pin into a convenient directory.
+Download Pin from the pintool website "Pin Downloads":http://software.intel.com/en-us/articles/pintool-downloads. Graphite currently works with version "58423". (Note: The Pin maintainers are no longer keeping all the old versions available on the pintool website so you may not be able to find this specific version. If this happens, try other close versions and please let us know on the graphite-sim Google group mailing list.) Untar Pin into a convenient directory.
 
 Install the libraries needed for compiling (g++, make, libtool, etc...) and other required libraries:
 
