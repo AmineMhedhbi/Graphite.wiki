@@ -1,5 +1,3 @@
-##  Power Modeling
-
 Graphite uses McPAT/CACTI for cache power modeling and DSENT for network power modeling.
 DSENT is integrated and shipped with Graphite. McPAT should be downloaded from the HP research website. We currently only support McPAT 0.8 (http://www.hpl.hp.com/research/mcpat/mcpat0.8_r274.tar.gz). After downloading and untarring McPAT, follow the instructions below to use power modeling. Here, <code>${GRAPHITE_HOME}</code> and <code>${MCPAT_HOME}</code> point to the locations where Graphite and McPAT are installed.
 
