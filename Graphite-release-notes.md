@@ -2,10 +2,8 @@
 * McPAT/CACTI cache power modeling
   * Bugfix for McPAT/CACTI cache power models
   * Please follow the instructions at https://github.com/mit-carbon/Graphite/wiki/Power-Modeling
-
 * Pin
   * Updated to Pin version 2.13.61206
-
 * Clock Skew Management
   * Changed default to lax_barrier for shared memory applications and lax_p2p for message passing applications
 
