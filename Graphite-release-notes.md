@@ -1,3 +1,14 @@
+### Graphite 2.2.28 Release Notes
+* McPAT/CACTI cache power modeling
+  * Bugfix for McPAT/CACTI cache power models
+  * Please follow the instructions at https://github.com/mit-carbon/Graphite/wiki/Power-Modeling
+
+* Pin
+  * Updated to Pin version 2.13.61206
+
+* Clock Skew Management
+  * Changed default to lax_barrier for shared memory applications and lax_p2p for message passing applications
+
 ### Graphite 2.2.23 Release Notes
 * Graphite now works with Ubuntu 12.04
   * See instructions on github wiki for how to run with Ubuntu
@@ -24,14 +35,14 @@
   * Removed 2nd user and memory networks
   * Removed basic block packaging of instructions (also improved performance)
 
-### Graphite 2.1.9 Release Notes
+### Graphite 2.1.9 Release Notes (
 
 * Debian Squeeze is now required for graphite.
 * Upgraded to Pin version 2.12-53271
 * Only 64-bit target and host architectures are now supported
 * Switched to using the internal Pin thread spawning interface from the os-threads interface
 * 2.5-3x performance improvement
-  * Most improvement from removing redundant calls to getCurrentCore() from the memory subsytem models
+  * Most improvement from removing redundant calls to getCurrentCore() from the memory subsystem models
 * New infrastructure for running simulations and viewing outputs
   * All simulation outputs now reside in dynamically created directories and no longer overwrite each other
   * For more information, look at [[Simulation Outputs]]
@@ -44,7 +55,7 @@
   * The changes are in fetching/storing/invalidating the cache tag
   * Allows for maintaining more accurate access counters and energy information
   * Look at [[Cache Interface Changes (2.1.9 Release)]] for more information and guidance on how to switch over
-  * Location: `common/tile/memory_subsytem/cache/cache.[cc/h]`
+  * Location: `common/tile/memory_subsystem/cache/cache.[cc/h]`
 * Graphite is now integrated with PARSEC 3.0 with better support for compiling and running benchmarks
   * blackscholes, swaptions, canneal, fluidanimate, streamcluster work in both full and lite modes
   * freqmine works in lite mode only
