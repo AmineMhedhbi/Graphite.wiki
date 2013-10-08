@@ -7,6 +7,7 @@ h3. Documentation Pages
   * [[Getting Started]]
   * [[Adding and Running Applications]]
   * [[Simulation Outputs]]
+  * [[Power Modeling]]
   * [[DirectoryStructure]]
   * [[Coding Style Guide]]
   * [[Submitting Patches]]
