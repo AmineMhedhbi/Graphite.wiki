@@ -3,18 +3,18 @@ The outputs of each simulation are placed in an automatically generated director
 The outputs are placed in the <code>results/$(DATE)/</code> directory where <code>$(DATE)</code> is of the format <code>%Y-%m-%d_%H-%M-%S</code>. The symbolic link <code>results/latest/</code> also points to the results of the most recently started simulation. For example, running the benchmark <code>radix</code>,
 
 <pre>
-$ make radix_bench_test
-$ ls results/2012-12-14_15-36-51
+# make radix_bench_test
+# ls results/2012-12-14_15-36-51
 carbon_sim.cfg	command  sim.out  system-default.log
-$ ls results/latest
+# ls results/latest
 carbon_sim.cfg	command  sim.out  system-default.log
 </pre>
 
 In addition, you can place the output of simulation in a specific directory within the results directory using the OUTPUT_DIR make variable. For example,
 
 <pre>
-$ make radix_bench_test OUTPUT_DIR=run1
-$ ls results/run1
+# make radix_bench_test OUTPUT_DIR=run1
+# ls results/run1
 carbon_sim.cfg	command  sim.out  system-default.log
 </pre>
 
