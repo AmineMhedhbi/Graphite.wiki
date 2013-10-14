@@ -1,4 +1,4 @@
-The outputs of each simulation are placed in an automatically generated directory within the <code>results/</code> directory. _(Note that this is a change from previous releases of Graphite)_.
+The outputs of each simulation are placed in an automatically generated directory within the <code>results/</code> directory.
 
 The outputs are placed in the <code>results/$(DATE)/</code> directory where <code>$(DATE)</code> is of the format <code>%Y-%m-%d_%H-%M-%S</code>. The symbolic link <code>results/latest/</code> also points to the results of the most recently started simulation. For example, running the benchmark <code>radix</code>,
 
