@@ -133,7 +133,7 @@ Run the script that automatically sets up the build configuration files, untars 
 |{background:#ddd}. # ./setup_parsec_X/run.sh|
 
 The script while running, will print out its actions. If you already have PARSEC setup and wish to perform only part of the commands, please edit the script accordingly. The script has comments that will guide you through the process. 
-Only the simmedium inputs are untarred. If you wish to use other input sizes for simulation, you should edit the file <code>setup_parsec_X/inputs.sh</code> accordingly. The graphite PARSEC Makefile (tests/Makefile.parsec) is also setup to run simmedium inputs (except for streamcluster for which it uses the simsmall input).
+Only the simmedium inputs are untarred. If you wish to use other input sizes for simulation, you should edit the file <code>setup_parsec_X/inputs.sh</code> accordingly. The graphite PARSEC Makefile (tests/Makefile.parsec) is also setup to run simmedium inputs.
 
 h4. Step 4
 
