@@ -2,19 +2,16 @@
 * Pin
   * Upgraded to Pin version 2.13-62141
   * Used child injection (by default) to allow security restrictions with Ubuntu OS
-
 * PARSEC
   * We ONLY support PARSEC 3.0
   * We have added a few more patches for integration with the current Graphite release  
     * Reinstall PARSEC for Graphite following the instructions at https://github.com/mit-carbon/Graphite/wiki/Adding-and-Running-Applications
     * [OR]
     * Apply the new patches selectively
-
 * Core Power Modeling
   * Added power modeling for the processor cores
   * Graphite is integrated with McPAT 1.0 for core/cache power modeling
     * Graphite bases its core power models off the Niagara 1.0 core power model in McPAT
-
 * Dynamic Voltage and Frequency Scaling (DVFS)
   * Replaced previous dynamic frequency scaling mechanism with new DVFS functionality
   * Allows for multiple DVFS domains within a tile
@@ -27,7 +24,6 @@
     * Look at common/user/dvfs.h for the APIs   
   * Included costs for asynchronous communication between frequency domains (reported in the sim.out file)
     * The parameter [dvfs/synchronization_delay] is used to configure this cost in carbon_sim.cfg
-
 * Power Models Database
   * Power models for CACTI & DSENT are cached in a local disk BerkeleyDB database to avoid re-computation across simulations
     * The caching code for CACTI was borrowed from the Sniper simulator
@@ -35,12 +31,10 @@
     * $ sudo apt-get install libdb-dev
   * The databases are created at /tmp/mcpat-$(USER).db and /tmp/dsent-$(USER).db respectively
   * A directory is also created at /tmp/dbenv-$(USER) for synchronization purposes so as to allow multiple simulations running simultaneously on the same machine to read & write concurrently in the database  
-
 * Runtime Energy/Power Monitoring
   * It is now possible to log traces of power values during runtime
   * These traces can be enabled in carbon_sim.cfg, and they produce CSV files in the results directory
     * Enable the traces by setting [runtime_energy_modeling/power_trace/enabled] to true
-
 * Performance Enhancements
   * Improved speed of simulation by 40% when using the simple core model and by 15x when using the iocoom core model (in-order core with out-of-order memory support)
   * The performance improvements are due to 2 reasons:
@@ -48,11 +42,9 @@
       * Pin's dynamic memory allocation performance is terrible since they use a centralized manager with Spin locks
     * Using IARG_THREAD_ID to get the thread-ID every time (well, most of the time) Graphite is invoked for performance & power modeling
       * Earlier, a system call was used which caused performance slowdown
-
 * Removed Feature
   * Removed the ability to configure tiles to different frequencies at start-up
   * If anyone still wants this functionality, they should add a call in software to change the frequency at the start of each different thread during simulation
-
 * Misc
   * Removed all floating point save/restore from code and all volatile variables
     * Pin has added support for floating point variables in the pintool
