@@ -2,6 +2,9 @@
 * Pin
   * Upgraded to Pin version 2.13-62141
   * Used child injection (by default) to allow security restrictions with Ubuntu OS
+* BerkeleyDB
+  * Please install BerkeleyDB using the following command (reasons follow)
+    * $ sudo apt-get install libdb-dev
 * PARSEC
   * We ONLY support PARSEC 3.0
   * We have added a few more patches for integration with the current Graphite release  
@@ -27,8 +30,6 @@
 * Power Models Database
   * Power models for CACTI & DSENT are cached in a local disk BerkeleyDB database to avoid re-computation across simulations
     * The caching code for CACTI was borrowed from the Sniper simulator
-  * Please install BerkeleyDB using the following command
-    * $ sudo apt-get install libdb-dev
   * The databases are created at /tmp/mcpat-$(USER).db and /tmp/dsent-$(USER).db respectively
   * A directory is also created at /tmp/dbenv-$(USER) for synchronization purposes so as to allow multiple simulations running simultaneously on the same machine to read & write concurrently in the database  
 * Runtime Energy/Power Monitoring
