@@ -18,6 +18,10 @@ Graphite requires Boost version 1.48 on Ubuntu. For Squeeze, we recommend versio
 
 |{background:#ddd}.$ sudo apt-get install libboost1.48-dev libboost-filesystem1.48-dev libboost-system1.48-dev|
 
+Graphite requires BerkeleyDB to cache the power models obtained from CACTI and DSENT in a local disk database so as to avoid recomputation.
+
+|{background:#ddd}.$ sudo apt-get install libdb-dev|
+
 If you are developing on Graphite, then you will probably want to use version control. Graphite uses git:
 
 |{background:#ddd}.$ sudo apt-get install git-core|
