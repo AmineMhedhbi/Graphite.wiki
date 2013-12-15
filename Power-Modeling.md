@@ -1,2 +1,2 @@
 Graphite uses McPAT/CACTI for core & cache power modeling and DSENT for network power modeling.
-DSENT & McPAT 1.0 are integrated and shipped with Graphite. To enable power modeling, just set <code>[general/enable_power_modeling]</code> to true in the carbon_sim.cfg file.
+DSENT & McPAT 1.0 are both integrated and shipped with Graphite. To enable power modeling, set <code>[general/enable_power_modeling]</code> to true in the carbon_sim.cfg file.
