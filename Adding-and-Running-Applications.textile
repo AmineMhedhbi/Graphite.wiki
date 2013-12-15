@@ -110,7 +110,7 @@ This tells the simulator to use the configuration file found at ${GRAPHITE_HOME}
 
 h2. Running an application from the PARSEC benchmark suite:
 
-We only support "PARSEC 3.0":http://parsec.cs.princeton.edu/.
+We *ONLY* support "PARSEC 3.0":http://parsec.cs.princeton.edu/.
 
 h4. Step 1
 
@@ -131,7 +131,7 @@ Run the script that automatically sets up the build configuration files, untars 
 |{background:#ddd}. # ./setup_parsec_3.0/run.sh|
 
 The script while running, will print out its actions. If you already have PARSEC setup and wish to perform only part of the commands, please edit the script accordingly. The script has comments that will guide you through the process. 
-Only the simmedium inputs are untarred. If you wish to use other input sizes for simulation, you should edit the file <code>setup_parsec_X/inputs.sh</code> accordingly. The graphite PARSEC Makefile (tests/Makefile.parsec) is also setup to run simmedium inputs.
+Only the simmedium inputs are untarred. If you wish to use other input sizes for simulation, you should edit the file <code>setup_parsec_3.0/inputs.sh</code> accordingly. The graphite PARSEC Makefile (tests/Makefile.parsec) is also setup to run simmedium inputs.
 
 h4. Step 4
 
