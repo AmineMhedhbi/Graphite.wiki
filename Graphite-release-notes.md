@@ -87,8 +87,7 @@
   * Removed 2nd user and memory networks
   * Removed basic block packaging of instructions (also improved performance)
 
-### Graphite 2.1.9 Release Notes (
-
+### Graphite 2.1.9 Release Notes
 * Debian Squeeze is now required for graphite.
 * Upgraded to Pin version 2.12-53271
 * Only 64-bit target and host architectures are now supported
