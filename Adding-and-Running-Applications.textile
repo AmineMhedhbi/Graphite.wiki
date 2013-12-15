@@ -157,7 +157,7 @@ For example, to run blackscholes,
 
 h4. Benchmarks that work
 
-For PARSEC 3.0, blackscholes, swaptions, fluidanimate, canneal, streamcluster and facesim work in full & lite modes, and dedup, ferret and bodytrack work in lite mode only.
+For PARSEC 3.0, blackscholes, swaptions, fluidanimate, canneal, streamcluster and facesim work in full & lite modes, and dedup, ferret and bodytrack work in lite mode only. For facesim, the inputs have to be copied from the PARSEC 2.1 distribution (the inputs are not included within PARSEC 3.0).
 
 h2. Regression Suite:
 
