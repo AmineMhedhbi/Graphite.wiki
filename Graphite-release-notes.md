@@ -1,3 +1,10 @@
+### Graphite 3.0.9 Release Notes
+* Dynamic voltage and frequency scaling (DVFS)
+  * Fixed bug with DRAM_CNTLR being called into convertToModule.
+  * Fixed bug with setting the max_frequency to lower than 1.0 GHz
+* PARSEC
+  * Facesim - Create empty output directory so that simulation does not crash
+
 ### Graphite 3.0.4 Release Notes
 * Pin
   * Upgraded to Pin version 2.13-62141
