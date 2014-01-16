@@ -1,7 +1,7 @@
 ### Graphite 3.0.9 Release Notes
 * Dynamic voltage and frequency scaling (DVFS)
-  * Fixed bug with DRAM_CNTLR being called into convertToModule.
-  * Fixed bug with setting the max_frequency to lower than 1.0 GHz
+  * Fixed bug with the convertToModule() function in common/system/dvfs_manager.cc
+  * Fixed bug involving limits to max_frequency (now, it can be lower than 1.0 GHz)
 * PARSEC
   * Facesim - Create empty output directory so that simulation does not crash
 
