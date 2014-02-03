@@ -1,3 +1,7 @@
+### Graphite 3.0.11 Release Notes
+* Dynamic voltage and frequency scaling (DVFS)
+  * Fixed bug with SYSTEM_NETWORK initial frequency
+
 ### Graphite 3.0.9 Release Notes
 * Dynamic voltage and frequency scaling (DVFS)
   * Fixed bug with the convertToModule() function in common/system/dvfs_manager.cc
