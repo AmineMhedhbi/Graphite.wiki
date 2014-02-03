@@ -1,5 +1,3 @@
-# C++ Style Guidelines for the Graphite Multicore Simulator
-
 This document explains how you should write code for the Graphite simulator.  By following these guidelines, we ensure that the entire simulator is written in the same style, making collaboration and debugging easier.  This information can also be found in the file called STYLE_GUIDELINES in the docs directory in the simulator repository.
 
 ## Summary
