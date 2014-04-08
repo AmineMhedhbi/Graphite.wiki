@@ -2,21 +2,32 @@ This page contains the instructions for running Graphite with the Condor schedul
 
 ## Running Individual Simulations
 
-### Commands to Use
+### Start Simulation
 
-For running individual simulations, set the Makefile variable SCHEDULER to either **condor** or **basic** to use the **condor** scheduler or the **basic** Graphite scheduler. For example,
+First, set the machine pool to be used for Condor in `tools/condor_config.py`.
 
-> $ make radix_bench_test SCHEDULER=condor
+There are a total of 10 fosnode machines and 22 draco machines.
+To use the fosnode machines, set `machine_pool` to `fos`. To use the draco machines, set `machine_pool` to `draco`.
 
-will run the benchmark **radix** using the **condor** scheduler.
+Next, set the Makefile variable SCHEDULER to **condor** to use the Condor scheduler. For example,
 
-The default is the **basic** scheduler, so not specifying anything for the SCHEDULER Makefile variable on the command line will use the _basic_ scheduler
+<pre>
+$ make radix_bench_test SCHEDULER=condor
+</pre>
 
-The script waits for Condor to schedule the simulation till it passes. Once the simulation completes, 
+will run the benchmark **radix** using the Condor scheduler.
+
+The default is the **basic** scheduler, so if the SCHEDULER Makefile variable is not explicitly specified on the command line, the spawning script will use the **basic** scheduler.
+
+The spawning script waits until the simulation passes/fails. This includes the time it takes for Condor to schedule and run the simulation on one of the available machines. Once the simulation completes, the output is printed on the screen.
+
+### Kill Simulation
+
+If you want to kill the simulation before it ends, simply press Cntl+C on the keyboard. This will automatically remove the simulation job from the Condor queue.
 
 ### Output Files
 
-In addition to the regular output files produced by the regular simulation ([[Simulation Outputs]]), a simulation run using the _condor_ scheduler also produces the following 3 files
+In addition to the regular output files produced by the simulation (look at [[Simulation Outputs]]), a simulation run using the **condor** scheduler also produces the following 3 files:
 
 * **condor_job.output**: The output produced by the Condor job
 * **condor_job.submit**: The .submit script that was passed to the Condor scheduler
@@ -24,12 +35,14 @@ In addition to the regular output files produced by the regular simulation ([[Si
 
 ## Running batch simulations
 
-### Starting Simulations
+### Start Simulations
 
 1. Use `tools/run_tests.py` as a template for writing scripts to run automated simulations. The file is well-documented, so it should be easy to understand.
-2. Select either **fos** or **draco** as the machine pool to use in the Condor configuration file (`tools/condor_config.py`).There are a total of 10 fosnode machines and 22 draco machines.
+2. Select either **fos** or **draco** as the machine pool to use in the Condor configuration file (`tools/condor_config.py`).
 
 ### Killing Simulations
+
+To kill simulations, just press Cntl+C on the keyboard. This automatically removes all the queued simulations from the Condor queue.
 
 ### Limitations
 
@@ -38,4 +51,20 @@ In addition to the regular output files produced by the regular simulation ([[Si
 
 ## Condor Cheatlist
 
-> condor_q -global -submitter _username_
+To check the status of the Condor queue
+
+<pre>
+$ condor_q -global -submitter ${USER}
+</pre>
+
+To check which machines the batch simulation is currently using
+
+<pre>
+$ condor_q -global -submitter ${USER} -long | grep RemoteHost
+</pre>
+
+To remove all Condor jobs submitted (normally the script handles all this automatically, so I suspect the usage of this command to be kept to a minimum)
+
+<pre>
+$ condor_rm ${USER}
+</pre>
