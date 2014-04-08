@@ -11,4 +11,5 @@ h3. Documentation Pages
   * [[DirectoryStructure]]
   * [[Coding Style Guide]]
   * [[Submitting Patches]]
+  * [[Condor Manual]]
   * [[FAQ]]
