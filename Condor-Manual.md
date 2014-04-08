@@ -24,10 +24,18 @@ In addition to the regular output files produced by the regular simulation ([[Si
 
 ## Running batch simulations
 
+### Starting Simulations
+
 1. Use `tools/run_tests.py` as a template for writing scripts to run automated simulations. The file is well-documented, so it should be easy to understand.
 2. Select either **fos** or **draco** as the machine pool to use in the Condor configuration file (`tools/condor_config.py`).There are a total of 10 fosnode machines and 22 draco machines.
+
+### Killing Simulations
 
 ### Limitations
 
 1. The Graphite directory should be on the NFS file system. Condor does not play well with AFS and no attempt has been made to copy over needed stuff into NFS space.
 2. You can either use the **fos** or **draco** pool for running automated simulations but not both. We are working on a Graphite fix that will allow the usage of both simultaneously in one batch simulation. Right now, you can start one batch simulation with **fos** and another with **draco**.
+
+## Condor Cheatlist
+
+> condor_q -global -submitter _username_
