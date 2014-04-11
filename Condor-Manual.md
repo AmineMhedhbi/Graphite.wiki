@@ -63,7 +63,7 @@ To kill simulations, press Cntl+C on the keyboard. This automatically removes al
 
 ***
 
-## Condor Cheatlist
+### Condor Cheatlist
 
 Normally, if you use the above instructions, you would not need to use any explicit Condor commands. But in case you need to manually inspect/remove jobs on the Condor queue, the following commands are useful.
 
